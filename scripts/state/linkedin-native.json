@@ -345,7 +345,7 @@
       "paragraphs": 7
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-11-27",
@@ -361,6 +361,24 @@
       "structure": "list",
       "words": 141,
       "paragraphs": 16
+    },
+    "told150": false,
+    "outcome": "pending"
+  },
+  {
+    "date": "2026-11-29",
+    "sentAt": "2026-11-29T12:11:18.569Z",
+    "id": "d6895b60df792038",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "1bb6a6653bcef245",
+    "outlier": "https://www.linkedin.com/posts/brianferoldi_nothing-plays-tricks-on-your-mind-like-putting-activity-6973982855001468928-QjS2",
+    "shape": {
+      "source": "watchlist",
+      "hook": "other",
+      "structure": "other",
+      "words": 32,
+      "paragraphs": 3
     },
     "told150": false,
     "outcome": "pending"
