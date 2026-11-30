@@ -25,6 +25,14 @@
           "url": "https://www.linkedin.com/posts/ramitsethi_my-wife-and-i-found-it-really-hard-to-find-activity-7142559153817845760-aWS6",
           "firstLine": "My Wife and I found it really hard to find specific advice on how to talk to your partner about money.",
           "why": "Opening with a personal admission of struggle ('we looked everywhere') makes the reader feel their own difficulty is normal and shared."
+        },
+        {
+          "month": "2026-11",
+          "author": "Ramit Sethi",
+          "per1k": 1.43,
+          "url": "https://www.linkedin.com/posts/ramitsethi_i-first-wrote-this-book-back-in-2009-but-activity-7083837206691205120-_BoW",
+          "firstLine": "I first wrote this book back in 2009, but I made three mistakes when writing the first edition.",
+          "why": "Admitting mistakes in a published book signals unusual honesty and pulls readers in to find out what went wrong."
         }
       ],
       "months": 3,
@@ -103,10 +111,34 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_financial-order-of-operations-activity-7047983249154813953-t4ol",
           "firstLine": "I love stocks, but personal finance is 10X more important than stock picking.",
           "why": "The bold claim that personal finance beats stock picking grabs attention before delivering a clear numbered framework."
+        },
+        {
+          "month": "2026-11",
+          "author": "Ramit Sethi",
+          "per1k": 0.44,
+          "url": "https://www.linkedin.com/posts/ramitsethi_reduce-decision-making-with-money-rules-activity-7080213341360508928-4FDs",
+          "firstLine": "Money rules help you make a few key decisions to cut through the thousands of financial decisions you face every year.",
+          "why": "Leading with a reframe ('saying YES not NO') challenges the reader's default assumption about money rules immediately."
+        },
+        {
+          "month": "2026-11",
+          "author": "Brian Feroldi",
+          "per1k": 1.23,
+          "url": "https://www.linkedin.com/posts/brianferoldi_19-short-investing-truths-activity-7034867122711207936-g57j",
+          "firstLine": "19 Short Investing Truths (I've learned the hard way):",
+          "why": "The numbered list format with a promise of hard-won truths creates immediate curiosity about what painful lessons were learned."
+        },
+        {
+          "month": "2026-11",
+          "author": "Clint Murphy",
+          "per1k": 10.44,
+          "url": "https://www.linkedin.com/posts/clint-robert-murphy_10-financial-rules-of-thumb-you-need-to-activity-7113525327821238272-Q1rD",
+          "firstLine": "10 Financial Rules (of thumb) You Need to Know 👇",
+          "why": "The numbered rules format with bold labels signals a comprehensive, scannable guide that promises actionable personal finance structure."
         }
       ],
       "months": 3,
-      "authors": 5
+      "authors": 6
     },
     "question · story with lesson": {
       "wins": [
@@ -267,6 +299,14 @@
           "url": "https://www.linkedin.com/posts/toridunlap_bill-negotiation-scripts-her-first-100k-activity-7067164600965730304-lZr6",
           "firstLine": "I made almost $1000 in less than 10 minutes -- and you can do it too.",
           "why": "The bold dollar claim in the first line creates immediate curiosity and scepticism that pulls readers in."
+        },
+        {
+          "month": "2026-11",
+          "author": "Ramit Sethi",
+          "per1k": 0.62,
+          "url": "https://www.linkedin.com/posts/ramitsethi_the-single-most-important-thing-you-can-do-activity-7144008733574983682-3q0h",
+          "firstLine": "THE SINGLE MOST IMPORTANT THING you can do to be rich is to start early. Start saving early. Start investing early. Use ",
+          "why": "The named characters and direct comparison hook readers into a concrete math story about starting early."
         }
       ],
       "months": 2,
@@ -513,10 +553,26 @@
           "url": "https://www.linkedin.com/posts/maxpashman_stock-market-price-drops-too-risky-to-invest-activity-6988872858462543872-3ZDf",
           "firstLine": "Stock market price drops: Too risky to invest my money!",
           "why": "The sharp contrast between two identical situations (price drops) exposes an irrational money behaviour, making readers immediately recognise themselves."
+        },
+        {
+          "month": "2026-11",
+          "author": "Ramit Sethi",
+          "per1k": 0.44,
+          "url": "https://www.linkedin.com/posts/ramitsethi_reduce-decision-making-with-money-rules-activity-7080213341360508928-4FDs",
+          "firstLine": "Money rules help you make a few key decisions to cut through the thousands of financial decisions you face every year.",
+          "why": "Leading with a reframe ('saying YES not NO') challenges the reader's default assumption about money rules immediately."
+        },
+        {
+          "month": "2026-11",
+          "author": "Brian Feroldi",
+          "per1k": 0.16,
+          "url": "https://www.linkedin.com/posts/brianferoldi_mastering-your-personal-finances-is-10x-more-activity-6961712492985077760-unrj",
+          "firstLine": "Mastering your personal finances is 10x more important than knowing what stock to buy.",
+          "why": "The bold contrast between personal finances and stock-picking challenges a common assumption in a single punchy line."
         }
       ],
       "months": 1,
-      "authors": 3
+      "authors": 4
     },
     "spending and saving habits": {
       "wins": [
@@ -613,6 +669,22 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_nothing-plays-tricks-on-your-mind-like-putting-activity-6973982855001468928-QjS2",
           "firstLine": "Nothing plays tricks on your mind like putting your capital at risk:",
           "why": "The opening line taps directly into the psychological experience of investing risk, promising a visual insight into how the mind works with money."
+        },
+        {
+          "month": "2026-11",
+          "author": "Ramit Sethi",
+          "per1k": 1.43,
+          "url": "https://www.linkedin.com/posts/ramitsethi_i-first-wrote-this-book-back-in-2009-but-activity-7083837206691205120-_BoW",
+          "firstLine": "I first wrote this book back in 2009, but I made three mistakes when writing the first edition.",
+          "why": "Admitting mistakes in a published book signals unusual honesty and pulls readers in to find out what went wrong."
+        },
+        {
+          "month": "2026-11",
+          "author": "Brian Feroldi",
+          "per1k": 1.23,
+          "url": "https://www.linkedin.com/posts/brianferoldi_19-short-investing-truths-activity-7034867122711207936-g57j",
+          "firstLine": "19 Short Investing Truths (I've learned the hard way):",
+          "why": "The numbered list format with a promise of hard-won truths creates immediate curiosity about what painful lessons were learned."
         }
       ],
       "months": 1,
@@ -675,10 +747,26 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_financial-order-of-operations-activity-7047983249154813953-t4ol",
           "firstLine": "I love stocks, but personal finance is 10X more important than stock picking.",
           "why": "The bold claim that personal finance beats stock picking grabs attention before delivering a clear numbered framework."
+        },
+        {
+          "month": "2026-11",
+          "author": "Ramit Sethi",
+          "per1k": 0.62,
+          "url": "https://www.linkedin.com/posts/ramitsethi_the-single-most-important-thing-you-can-do-activity-7144008733574983682-3q0h",
+          "firstLine": "THE SINGLE MOST IMPORTANT THING you can do to be rich is to start early. Start saving early. Start investing early. Use ",
+          "why": "The named characters and direct comparison hook readers into a concrete math story about starting early."
+        },
+        {
+          "month": "2026-11",
+          "author": "Clint Murphy",
+          "per1k": 10.44,
+          "url": "https://www.linkedin.com/posts/clint-robert-murphy_10-financial-rules-of-thumb-you-need-to-activity-7113525327821238272-Q1rD",
+          "firstLine": "10 Financial Rules (of thumb) You Need to Know 👇",
+          "why": "The numbered rules format with bold labels signals a comprehensive, scannable guide that promises actionable personal finance structure."
         }
       ],
       "months": 1,
-      "authors": 3
+      "authors": 4
     },
     "where the money sits: accounts and pots": {
       "wins": [
