@@ -363,7 +363,7 @@
       "paragraphs": 16
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-11-29",
@@ -379,6 +379,24 @@
       "structure": "other",
       "words": 32,
       "paragraphs": 3
+    },
+    "told150": false,
+    "outcome": "pending"
+  },
+  {
+    "date": "2026-11-30",
+    "sentAt": "2026-11-30T13:58:59.571Z",
+    "id": "9768f71f87246507",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "7296b0de6d192119",
+    "outlier": "https://www.linkedin.com/posts/clint-robert-murphy_10-financial-rules-of-thumb-you-need-to-activity-7113525327821238272-Q1rD",
+    "shape": {
+      "source": "watchlist",
+      "hook": "list",
+      "structure": "list",
+      "words": 142,
+      "paragraphs": 14
     },
     "told150": false,
     "outcome": "pending"
