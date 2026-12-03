@@ -381,7 +381,7 @@
       "paragraphs": 3
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-11-30",
@@ -397,6 +397,24 @@
       "structure": "list",
       "words": 142,
       "paragraphs": 14
+    },
+    "told150": false,
+    "outcome": "rejected"
+  },
+  {
+    "date": "2026-12-03",
+    "sentAt": "2026-12-03T02:40:04.731Z",
+    "id": "1af83ec0f1092704",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "db0cfdce49038334",
+    "outlier": "https://www.linkedin.com/posts/brianferoldi_19-short-investing-truths-activity-7034867122711207936-g57j",
+    "shape": {
+      "source": "watchlist",
+      "hook": "list",
+      "structure": "list",
+      "words": 159,
+      "paragraphs": 18
     },
     "told150": false,
     "outcome": "pending"
