@@ -418,5 +418,23 @@
     },
     "told150": false,
     "outcome": "pending"
+  },
+  {
+    "date": "2026-12-04",
+    "sentAt": "2026-12-04T13:48:38.179Z",
+    "id": "1ce4cb867c2b0ee9",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "574f28949239c360",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_the-single-most-important-thing-you-can-do-activity-7144008733574983682-3q0h",
+    "shape": {
+      "source": "watchlist",
+      "hook": "story",
+      "structure": "story with lesson",
+      "words": 169,
+      "paragraphs": 9
+    },
+    "told150": false,
+    "outcome": "pending"
   }
 ]
