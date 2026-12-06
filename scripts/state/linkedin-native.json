@@ -417,7 +417,7 @@
       "paragraphs": 18
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-04",
@@ -433,6 +433,24 @@
       "structure": "story with lesson",
       "words": 169,
       "paragraphs": 9
+    },
+    "told150": false,
+    "outcome": "unchanged"
+  },
+  {
+    "date": "2026-12-06",
+    "sentAt": "2026-12-06T12:12:37.442Z",
+    "id": "b30342d315992297",
+    "angle": 17,
+    "topic": "Looking rich vs becoming rich",
+    "passage": "f34b01f1f88f673c",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_reduce-decision-making-with-money-rules-activity-7080213341360508928-4FDs",
+    "shape": {
+      "source": "watchlist",
+      "hook": "list",
+      "structure": "list",
+      "words": 172,
+      "paragraphs": 8
     },
     "told150": false,
     "outcome": "pending"
