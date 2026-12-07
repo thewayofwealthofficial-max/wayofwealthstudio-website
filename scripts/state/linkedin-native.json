@@ -454,5 +454,23 @@
     },
     "told150": false,
     "outcome": "pending"
+  },
+  {
+    "date": "2026-12-07",
+    "sentAt": "2026-12-07T13:50:16.732Z",
+    "id": "223f884445d2197b",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "ba6d7f5f863b67a9",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_how-to-split-your-paycheck-stop-wasting-activity-7092896903427727360-1aZs",
+    "shape": {
+      "source": "watchlist",
+      "hook": "list",
+      "structure": "list",
+      "words": 182,
+      "paragraphs": 12
+    },
+    "told150": false,
+    "outcome": "pending"
   }
 ]
