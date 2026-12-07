@@ -135,9 +135,25 @@
           "url": "https://www.linkedin.com/posts/clint-robert-murphy_10-financial-rules-of-thumb-you-need-to-activity-7113525327821238272-Q1rD",
           "firstLine": "10 Financial Rules (of thumb) You Need to Know 👇",
           "why": "The numbered rules format with bold labels signals a comprehensive, scannable guide that promises actionable personal finance structure."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 2.2,
+          "url": "https://www.linkedin.com/posts/ramitsethi_consider-3-important-parts-of-money-activity-7100508241394073600-zg1k",
+          "firstLine": "Consider 3 important parts of money:",
+          "why": "Tripartite framework of making, managing and spending money immediately signals practical personal finance structure."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 7.73,
+          "url": "https://www.linkedin.com/posts/ramitsethi_how-to-split-your-paycheck-stop-wasting-activity-7092896903427727360-1aZs",
+          "firstLine": "HOW TO SPLIT YOUR PAYCHECK",
+          "why": "Capitalised instructional headline promises a clear step-by-step paycheck system, instantly signalling practical personal financial planning."
         }
       ],
-      "months": 3,
+      "months": 4,
       "authors": 6
     },
     "question · story with lesson": {
@@ -215,10 +231,18 @@
           "url": "https://www.linkedin.com/posts/maxpashman_stock-market-price-drops-too-risky-to-invest-activity-6988872858462543872-3ZDf",
           "firstLine": "Stock market price drops: Too risky to invest my money!",
           "why": "The sharp contrast between two identical situations (price drops) exposes an irrational money behaviour, making readers immediately recognise themselves."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 0.98,
+          "url": "https://www.linkedin.com/posts/ramitsethi_its-ok-to-spend-more-money-if-you-make-more-activity-7070791242229403648-vzqi",
+          "firstLine": "It’s OK to spend more money if you make more money — I truly believe that.",
+          "why": "Opens with permission to spend more as income rises, challenging the typical frugality advice and hooking readers who feel guilty about spending."
         }
       ],
-      "months": 2,
-      "authors": 2
+      "months": 3,
+      "authors": 3
     },
     "question · explainer": {
       "wins": [
@@ -229,10 +253,26 @@
           "url": "https://www.linkedin.com/posts/rebekahradice_how-do-i-know-if-im-undercharging-or-overcharging-activity-7297767117574086656-MnVC",
           "firstLine": "How do I know if I’m undercharging or overcharging?",
           "why": "The self-directed question mirrors the reader's own internal doubt, making the opening line feel like a direct, personalised challenge about pricing confidence."
+        },
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 2.91,
+          "url": "https://www.linkedin.com/posts/maxpashman_one-of-the-top-silent-killers-of-your-wealth-activity-7162471633474011136-75OS",
+          "firstLine": "One of the top silent killers of your wealth?",
+          "why": "Opens by naming a surprising silent wealth killer to create curiosity, then immediately taps into the emotional discomfort of volatility."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 0,
+          "url": "https://www.linkedin.com/posts/ramitsethi_if-you-had-to-create-3-money-rules-for-yourself-activity-7100869450811195392-gRpD",
+          "firstLine": "If you had to create 3 Money Rules for yourself, what would they be?",
+          "why": "Poses a direct personal challenge about creating money rules, then subverts the expected restrictive framing to hook readers into rethinking their beliefs."
         }
       ],
-      "months": 1,
-      "authors": 1
+      "months": 2,
+      "authors": 3
     },
     "story · story with lesson": {
       "wins": [
@@ -569,9 +609,17 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_mastering-your-personal-finances-is-10x-more-activity-6961712492985077760-unrj",
           "firstLine": "Mastering your personal finances is 10x more important than knowing what stock to buy.",
           "why": "The bold contrast between personal finances and stock-picking challenges a common assumption in a single punchy line."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 0,
+          "url": "https://www.linkedin.com/posts/ramitsethi_if-you-had-to-create-3-money-rules-for-yourself-activity-7100869450811195392-gRpD",
+          "firstLine": "If you had to create 3 Money Rules for yourself, what would they be?",
+          "why": "Poses a direct personal challenge about creating money rules, then subverts the expected restrictive framing to hook readers into rethinking their beliefs."
         }
       ],
-      "months": 1,
+      "months": 2,
       "authors": 4
     },
     "spending and saving habits": {
@@ -631,9 +679,17 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_10-images-that-will-make-you-a-better-investor-activity-7065291223187480576-BaAB",
           "firstLine": "Checking stock prices daily is like putting a webcam in a forest to see if the trees are growing.",
           "why": "The absurd webcam-in-forest metaphor immediately makes an abstract idea vivid and shareable, drawing readers into the list."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 0.98,
+          "url": "https://www.linkedin.com/posts/ramitsethi_its-ok-to-spend-more-money-if-you-make-more-activity-7070791242229403648-vzqi",
+          "firstLine": "It’s OK to spend more money if you make more money — I truly believe that.",
+          "why": "Opens with permission to spend more as income rises, challenging the typical frugality advice and hooking readers who feel guilty about spending."
         }
       ],
-      "months": 1,
+      "months": 2,
       "authors": 4
     },
     "money emotions and stress": {
@@ -685,9 +741,17 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_19-short-investing-truths-activity-7034867122711207936-g57j",
           "firstLine": "19 Short Investing Truths (I've learned the hard way):",
           "why": "The numbered list format with a promise of hard-won truths creates immediate curiosity about what painful lessons were learned."
+        },
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 2.91,
+          "url": "https://www.linkedin.com/posts/maxpashman_one-of-the-top-silent-killers-of-your-wealth-activity-7162471633474011136-75OS",
+          "firstLine": "One of the top silent killers of your wealth?",
+          "why": "Opens by naming a surprising silent wealth killer to create curiosity, then immediately taps into the emotional discomfort of volatility."
         }
       ],
-      "months": 1,
+      "months": 2,
       "authors": 3
     },
     "the order to do money in": {
@@ -763,9 +827,25 @@
           "url": "https://www.linkedin.com/posts/clint-robert-murphy_10-financial-rules-of-thumb-you-need-to-activity-7113525327821238272-Q1rD",
           "firstLine": "10 Financial Rules (of thumb) You Need to Know 👇",
           "why": "The numbered rules format with bold labels signals a comprehensive, scannable guide that promises actionable personal finance structure."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 2.2,
+          "url": "https://www.linkedin.com/posts/ramitsethi_consider-3-important-parts-of-money-activity-7100508241394073600-zg1k",
+          "firstLine": "Consider 3 important parts of money:",
+          "why": "Tripartite framework of making, managing and spending money immediately signals practical personal finance structure."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 7.73,
+          "url": "https://www.linkedin.com/posts/ramitsethi_how-to-split-your-paycheck-stop-wasting-activity-7092896903427727360-1aZs",
+          "firstLine": "HOW TO SPLIT YOUR PAYCHECK",
+          "why": "Capitalised instructional headline promises a clear step-by-step paycheck system, instantly signalling practical personal financial planning."
         }
       ],
-      "months": 1,
+      "months": 2,
       "authors": 4
     },
     "where the money sits: accounts and pots": {
@@ -812,9 +892,16 @@
       "confession · story with lesson",
       "list · list",
       "story · story with lesson",
-      "hot take · explainer"
+      "hot take · explainer",
+      "hot take · story with lesson",
+      "question · explainer"
     ],
-    "topics": []
+    "topics": [
+      "money mindset and beliefs",
+      "spending and saving habits",
+      "money emotions and stress",
+      "the order to do money in"
+    ]
   },
   "blocked": []
 }
