@@ -453,7 +453,7 @@
       "paragraphs": 8
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-07",
@@ -469,6 +469,24 @@
       "structure": "list",
       "words": 182,
       "paragraphs": 12
+    },
+    "told150": false,
+    "outcome": "unchanged"
+  },
+  {
+    "date": "2026-12-09",
+    "sentAt": "2026-12-09T17:00:07.043Z",
+    "id": "9897475509cc23a8",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "5769743cdb00fda6",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_consider-3-important-parts-of-money-activity-7100508241394073600-zg1k",
+    "shape": {
+      "source": "watchlist",
+      "hook": "list",
+      "structure": "list",
+      "words": 137,
+      "paragraphs": 10
     },
     "told150": false,
     "outcome": "pending"
