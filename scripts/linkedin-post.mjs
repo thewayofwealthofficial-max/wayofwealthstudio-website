@@ -30,6 +30,7 @@ import { BRAND_VOICE_BLOCK } from './voice/joel-voice.mjs';
 import { talkPassages, openBox } from './voice/talk.mjs';
 import { shapeOf } from './linkedin-bank.mjs';
 import { markOutcomes, preferredShapes } from './linkedin-outcomes.mjs';
+import { pickPhoto, photoBytes, photoType } from './linkedin-photos.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STATE = join(ROOT, 'scripts', 'state', 'linkedin-native.json');
@@ -47,6 +48,18 @@ async function telegram(text, reply_markup) {
     body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text, parse_mode: 'HTML', disable_web_page_preview: true, ...(reply_markup ? { reply_markup } : {}) }),
   });
   if (!r.ok) throw new Error(`Telegram ${r.status}`);
+}
+
+// Shows Joel the photo that will go on the post. A failed photo send never stops the draft.
+async function telegramPhoto(name) {
+  try {
+    const fd = new FormData();
+    fd.append('chat_id', TELEGRAM_CHAT_ID);
+    fd.append('caption', '📸 Photo going on this post');
+    fd.append('photo', new Blob([photoBytes(name)], { type: photoType(name) }), name);
+    const r = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, { method: 'POST', body: fd });
+    if (!r.ok) console.log(`Photo send failed (Telegram ${r.status}); text draft still sent.`);
+  } catch (e) { console.log(`Photo send failed (${e.message.slice(0, 80)}); text draft still sent.`); }
 }
 
 // Topic labels only (what the post is about), shown to Joel and scored by linkedin-own.mjs (which reads this list
@@ -334,10 +347,13 @@ async function main() {
     console.log(`\n----- PASSAGE USED (${draft.source.date}) -----\n${draft.source.text}\n\n----- LINKEDIN POST -----\n` + draft.post + `\n-------------------------`);
     return;
   }
+  // A photo of Joel from the rotation (scripts/linkedin-photos/). A rewrite keeps the photo it had.
+  const photo = pickPhoto(state, orig?.photo || origEntry?.photo);
+  console.log(photo ? `Photo: ${photo}` : 'Photo: none (folder empty), text-only post.');
   // Store the draft privately on Netlify, then Fred sends it to Joel with the Approve button. Never logged.
   const r = await fetch(`${SITE}/api/linkedin/draft?action=create`, {
     method: 'POST', headers: { 'content-type': 'application/json', 'x-fred-secret': FRED_SECRET },
-    body: JSON.stringify({ text: draft.post, angle: Number(draft.angle), passage: draft.source.hashes, problem: draft.post, pursuit: '', payoff: '' }),
+    body: JSON.stringify({ text: draft.post, angle: Number(draft.angle), passage: draft.source.hashes, problem: draft.post, pursuit: '', payoff: '', photo }),
   });
   if (!r.ok) throw new Error(`Draft store ${r.status}: ${(await r.text()).slice(0, 120)}`);
   const { id, sig } = await r.json();
@@ -345,6 +361,7 @@ async function main() {
   const from = shape.source === 'own' ? 'your own best post' : shape.author ? `a post by ${esc(shape.author)}${shape.x_median || shape.x ? ` that did ${shape.x_median || shape.x}x their usual` : ''}` : 'a saved post';
   await telegram((orig ? '✏️ <b>Rewritten with your fixes</b>\n' : '') + `💼 <b>LinkedIn draft</b> · angle ${draft.angle}: ${esc(ANGLES[draft.angle].name)} · ${words} words · shape from ${from}\n<i>The labels are for you; they aren't posted.</i>\n\n`
     + (flags.length ? `⛔ <b>The fact check thinks you never said some of this. Check these lines before you approve:</b>\n• ${flags.map(esc).join('\n• ')}\n\n` : '') + esc(draft.post));
+  if (photo) await telegramPhoto(photo);
   await telegram('Tap below. On that page you can "Approve and post", or write what needs fixing and it gets rewritten. Ignore it and nothing is posted (expires in 48 hours).', {
     inline_keyboard: [[{ text: '✅ Review & approve', url: `${SITE}/api/linkedin/draft?id=${id}&sig=${sig}` }]],
   });
@@ -352,7 +369,7 @@ async function main() {
   // Logged per draft for learning: labels, shape and hashes only, never text. A rewrite is logged with revisedFrom.
   state.push({
     date: new Date().toISOString().slice(0, 10), sentAt: new Date().toISOString(), id, ...(orig ? { revisedFrom: REVISE_ID } : {}),
-    angle: Number(draft.angle), topic: ANGLES[draft.angle].name, passage: draft.source.hashes, outlier: shape.ref,
+    angle: Number(draft.angle), topic: ANGLES[draft.angle].name, passage: draft.source.hashes, outlier: shape.ref, photo,
     shape: { source: shape.source, hook: shape.hook || null, structure: shape.structure || null, words, paragraphs: draft.post.split(/\n\s*\n/).length },
     told150: IS_150.test(draft.post),
   });

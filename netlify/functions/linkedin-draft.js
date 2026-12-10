@@ -40,10 +40,11 @@ exports.handler = async (event) => {
   if (q.action) {
     if (!robot) return json(401, { error: 'unauthorised' });
     if (q.action === 'create' && event.httpMethod === 'POST') {
-      const { text, angle, passage, problem, pursuit, payoff } = JSON.parse(event.body || '{}');
+      const { text, angle, passage, problem, pursuit, payoff, photo: p } = JSON.parse(event.body || '{}');
       if (!text || text.length > 3000) return json(400, { error: 'text missing or over 3000 characters' });
+      const photo = typeof p === 'string' && /^[\w.-]+\.(jpe?g|png)$/i.test(p) ? p : null; // file in scripts/linkedin-photos/
       const id = crypto.randomBytes(8).toString('hex');
-      await store.setJSON(id, { text, angle, passage, problem, pursuit, payoff, createdAt: Date.now(), status: 'pending' });
+      await store.setJSON(id, { text, angle, passage, problem, pursuit, payoff, photo, createdAt: Date.now(), status: 'pending' });
       return json(200, { id, sig: sign(id) });
     }
     const d = q.id && (await store.get(q.id, { type: 'json' }));
@@ -76,6 +77,10 @@ exports.handler = async (event) => {
 
   if (event.httpMethod === 'POST') {
     const form = new URLSearchParams(event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : event.body || '');
+    if (form.get('do') === 'nophoto') {
+      await store.setJSON(q.id, { ...d, photo: null });
+      return html(200, `<h1>📸 Photo removed</h1><p>This post will go up as text only.</p><p><a href="/api/linkedin/draft?id=${esc(q.id)}&sig=${esc(q.sig)}">Back to the draft</a></p>`);
+    }
     if (form.get('do') === 'revise') {
       const fix = String(form.get('fix') || '').trim();
       if (fix.length < 3) return html(400, '<h1>Write what needs fixing</h1><p>Go back and type it in the box.</p>');
@@ -91,7 +96,10 @@ exports.handler = async (event) => {
   }
 
   const action = `/api/linkedin/draft?id=${esc(q.id)}&sig=${esc(q.sig)}`;
-  return html(200, `<h1>LinkedIn post, ready to go</h1><pre>${esc(d.text)}</pre>`
+  const img = d.photo ? `https://raw.githubusercontent.com/${GITHUB_REPO}/main/scripts/linkedin-photos/${encodeURIComponent(d.photo)}` : '';
+  return html(200, `<h1>LinkedIn post, ready to go</h1>`
+    + (img ? `<img src="${esc(img)}" alt="Photo for this post" style="max-width:100%;border-radius:8px;display:block;margin-bottom:.4rem"><form method="POST" action="/api/linkedin/draft?id=${esc(q.id)}&sig=${esc(q.sig)}" style="margin-bottom:1rem"><input type="hidden" name="do" value="nophoto"><button type="submit" style="background:#888;font-size:.85rem;padding:.3rem .7rem">Post without the photo</button></form>` : '')
+    + `<pre>${esc(d.text)}</pre>`
     + `<form method="POST" action="${action}"><input type="hidden" name="do" value="approve"><button type="submit">Approve and post</button></form>`
     + `<h1 style="margin-top:2rem">Or: what needs fixing?</h1><form method="POST" action="${action}"><input type="hidden" name="do" value="revise"><textarea name="fix" rows="5" style="width:100%;box-sizing:border-box;font:inherit;padding:.6rem;border-radius:8px;border:1px solid #ccc" placeholder="e.g. Cut the last line. Open on the moment I lost it. That bit about my clients isn't true."></textarea><button type="submit" style="margin-top:.6rem;background:#8a6d3b">Rewrite it</button></form>`
     + `<p style="color:#888;font-size:.85rem">Don't want it? Just ignore it. It expires in 48 hours and nothing is posted.</p>`);

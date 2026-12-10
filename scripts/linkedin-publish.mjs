@@ -8,6 +8,7 @@
 import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { readOwn, writeOwn } from './linkedin-own.mjs';
+import { isPhotoName, photoBytes, photoType } from './linkedin-photos.mjs';
 
 const SITE = 'https://wayofwealthcoaching.com';
 const { DRAFT_ID: ID, FRED_SECRET, LINKEDIN_ACCESS_TOKEN: TOKEN, LINKEDIN_PERSON_URN: AUTHOR } = process.env;
@@ -32,26 +33,43 @@ async function main() {
   if (ids.includes(ID)) { console.log('Already posted (git record). Nothing to do.'); return; }
   const f = await fetch(`${SITE}/api/linkedin/draft?action=fetch&id=${ID}`, { headers: { 'x-fred-secret': FRED_SECRET } });
   if (!f.ok) throw new Error(`Draft fetch ${f.status}`);
-  const { text, status, angle } = await f.json();
+  const { text, status, angle, photo } = await f.json();
   if (status === 'posted') { console.log('Already posted. Nothing to do.'); return; }
 
   // Same version fallback as linkedin-share.mjs: LinkedIn retires API versions after about a year.
+  const li = async (url, init) => {
+    let res, v;
+    for (let back = 1; back <= 12; back++) {
+      const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - back);
+      v = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+      res = await fetch(url, { ...init, headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json', 'LinkedIn-Version': v, 'X-Restli-Protocol-Version': '2.0.0' } });
+      if (res.status !== 426) break;
+    }
+    return [res, v];
+  };
+
+  // The photo from the rotation (scripts/linkedin-photos/), uploaded first. If the upload fails, Joel approved a
+  // post with a photo, so stop and tell him rather than posting it without one.
+  let image = null;
+  if (photo) {
+    if (!isPhotoName(photo)) throw new Error(`Photo ${photo} is no longer in scripts/linkedin-photos/`);
+    const [init] = await li('https://api.linkedin.com/rest/images?action=initializeUpload', { method: 'POST', body: JSON.stringify({ initializeUploadRequest: { owner: AUTHOR } }) });
+    if (!init.ok) throw new Error(`LinkedIn photo setup ${init.status}: ${(await init.text()).slice(0, 200)}`);
+    const { value } = await init.json();
+    const up = await fetch(value.uploadUrl, { method: 'PUT', headers: { authorization: `Bearer ${TOKEN}`, 'content-type': photoType(photo) }, body: photoBytes(photo) });
+    if (!up.ok) throw new Error(`LinkedIn photo upload ${up.status}`);
+    image = value.image;
+    await new Promise((res) => setTimeout(res, 5000)); // LinkedIn needs a moment to process the photo
+    console.log(`Photo uploaded: ${photo}`);
+  }
+
   const body = JSON.stringify({
     author: AUTHOR, commentary: text, visibility: 'PUBLIC',
     distribution: { feedDistribution: 'MAIN_FEED', targetEntities: [], thirdPartyDistributionChannels: [] },
+    ...(image ? { content: { media: { id: image, altText: 'Joel Ezekiel, Way of Wealth' } } } : {}),
     lifecycleState: 'PUBLISHED', isReshareDisabledByAuthor: false,
   });
-  let r, version;
-  for (let back = 1; back <= 12; back++) {
-    const d = new Date(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() - back);
-    version = `${d.getUTCFullYear()}${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
-    r = await fetch('https://api.linkedin.com/rest/posts', {
-      method: 'POST',
-      headers: { authorization: `Bearer ${TOKEN}`, 'content-type': 'application/json', 'LinkedIn-Version': version, 'X-Restli-Protocol-Version': '2.0.0' },
-      body,
-    });
-    if (r.status !== 426) break;
-  }
+  const [r, version] = await li('https://api.linkedin.com/rest/posts', { method: 'POST', body });
   if (r.status !== 201) throw new Error(`LinkedIn API ${r.status} (version ${version}): ${(await r.text()).slice(0, 300)}`);
   const urn = r.headers.get('x-restli-id') || '';
   console.log(`Posted to LinkedIn (version ${version}): ${urn}`);
