@@ -298,7 +298,15 @@
       "id": "1ce4cb867c2b0ee9",
       "urn": "urn:li:share:7534614885687558145",
       "angle": 6,
-      "postedAt": "2026-12-04T13:49:35.467Z"
+      "postedAt": "2026-12-04T13:49:35.467Z",
+      "scored": {
+        "at": "2026-12-11T22:11:20.229Z",
+        "reactions": 1,
+        "comments": 0,
+        "followers": 2875,
+        "per1k": 0.35
+      },
+      "topic": "spending and saving habits"
     },
     {
       "id": "223f884445d2197b",
