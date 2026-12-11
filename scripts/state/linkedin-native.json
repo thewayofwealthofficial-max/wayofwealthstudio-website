@@ -489,6 +489,25 @@
       "paragraphs": 10
     },
     "told150": false,
+    "outcome": "rejected"
+  },
+  {
+    "date": "2026-12-11",
+    "sentAt": "2026-12-11T19:50:52.283Z",
+    "id": "beeff97fa6cf0073",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "77cd800ca7e11165",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_its-ok-to-spend-more-money-if-you-make-more-activity-7070791242229403648-vzqi",
+    "photo": null,
+    "shape": {
+      "source": "watchlist",
+      "hook": "hot take",
+      "structure": "story with lesson",
+      "words": 143,
+      "paragraphs": 12
+    },
+    "told150": false,
     "outcome": "pending"
   }
 ]
