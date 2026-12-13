@@ -509,5 +509,24 @@
     },
     "told150": false,
     "outcome": "pending"
+  },
+  {
+    "date": "2026-12-13",
+    "sentAt": "2026-12-13T18:00:50.552Z",
+    "id": "bedc01ab1ad55270",
+    "angle": 16,
+    "topic": "The order to do money in",
+    "passage": "7d2664cf96be4563",
+    "outlier": "https://www.linkedin.com/posts/maxpashman_one-of-the-top-silent-killers-of-your-wealth-activity-7162471633474011136-75OS",
+    "photo": null,
+    "shape": {
+      "source": "watchlist",
+      "hook": "question",
+      "structure": "explainer",
+      "words": 172,
+      "paragraphs": 27
+    },
+    "told150": false,
+    "outcome": "pending"
   }
 ]
