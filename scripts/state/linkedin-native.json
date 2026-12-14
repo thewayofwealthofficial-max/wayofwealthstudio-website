@@ -508,7 +508,7 @@
       "paragraphs": 12
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-13",
@@ -525,6 +525,25 @@
       "structure": "explainer",
       "words": 172,
       "paragraphs": 27
+    },
+    "told150": false,
+    "outcome": "pending"
+  },
+  {
+    "date": "2026-12-14",
+    "sentAt": "2026-12-14T19:39:36.290Z",
+    "id": "11c3554dcccbd716",
+    "angle": 9,
+    "topic": "How a money coach looks after his own money",
+    "passage": "ee68e7d972519eaa",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_look-at-this-csp-activity-7122612754368061440-rdse",
+    "photo": null,
+    "shape": {
+      "source": "watchlist",
+      "hook": "story",
+      "structure": "story with lesson",
+      "words": 171,
+      "paragraphs": 13
     },
     "told150": false,
     "outcome": "pending"
