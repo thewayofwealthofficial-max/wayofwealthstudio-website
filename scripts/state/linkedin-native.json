@@ -527,7 +527,7 @@
       "paragraphs": 27
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-14",
@@ -544,6 +544,25 @@
       "structure": "story with lesson",
       "words": 171,
       "paragraphs": 13
+    },
+    "told150": false,
+    "outcome": "pending"
+  },
+  {
+    "date": "2026-12-16",
+    "sentAt": "2026-12-16T14:37:00.202Z",
+    "id": "b9fa457df4128196",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "a7abee6a447a7149",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_im-really-proud-that-my-book-i-will-teach-activity-7096520788198989824-R4p_",
+    "photo": null,
+    "shape": {
+      "source": "watchlist",
+      "hook": "confession",
+      "structure": "story with lesson",
+      "words": 152,
+      "paragraphs": 6
     },
     "told150": false,
     "outcome": "pending"
