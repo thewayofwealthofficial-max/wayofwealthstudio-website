@@ -546,7 +546,7 @@
       "paragraphs": 13
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-16",
@@ -563,6 +563,25 @@
       "structure": "story with lesson",
       "words": 152,
       "paragraphs": 6
+    },
+    "told150": false,
+    "outcome": "unchanged"
+  },
+  {
+    "date": "2026-12-18",
+    "sentAt": "2026-12-18T09:51:29.033Z",
+    "id": "cdb8f352cbc9ba84",
+    "angle": 3,
+    "topic": "The money moment with no tidy lesson",
+    "passage": "fbb549e675c52d86",
+    "outlier": "own-150k",
+    "photo": null,
+    "shape": {
+      "source": "own",
+      "hook": null,
+      "structure": null,
+      "words": 183,
+      "paragraphs": 11
     },
     "told150": false,
     "outcome": "pending"
