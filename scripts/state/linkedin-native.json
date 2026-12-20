@@ -585,5 +585,24 @@
     },
     "told150": false,
     "outcome": "pending"
+  },
+  {
+    "date": "2026-12-20",
+    "sentAt": "2026-12-20T09:34:49.783Z",
+    "id": "07fa31a63d520e1b",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "469aef7f7cbdb8c5",
+    "outlier": "own-tkmaxx",
+    "photo": null,
+    "shape": {
+      "source": "own",
+      "hook": null,
+      "structure": null,
+      "words": 88,
+      "paragraphs": 5
+    },
+    "told150": false,
+    "outcome": "pending"
   }
 ]
