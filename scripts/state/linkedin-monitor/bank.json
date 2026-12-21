@@ -393,10 +393,18 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_you-were-born-to-be-a-bad-investor-your-activity-6993603143255138304-m6nZ",
           "firstLine": "You were born to be a bad investor.",
           "why": "Telling readers they were 'born to be a bad investor' is a provocative opener that reframes investing failure as biology rather than personal fault."
+        },
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 1.31,
+          "url": "https://www.linkedin.com/posts/maxpashman_the-idea-of-being-100-risk-free-is-impossible-activity-7069760742522028032-AfyB",
+          "firstLine": "The idea of being 100% risk free is impossible.",
+          "why": "Opening with 'impossible' challenges a common assumption and pulls readers in to find out what to do instead."
         }
       ],
-      "months": 2,
-      "authors": 3
+      "months": 3,
+      "authors": 4
     },
     "news · explainer": {
       "wins": [
@@ -507,6 +515,34 @@
           "url": "https://www.linkedin.com/posts/brianferoldi_10-images-that-will-make-you-a-better-investor-activity-7065291223187480576-BaAB",
           "firstLine": "Checking stock prices daily is like putting a webcam in a forest to see if the trees are growing.",
           "why": "The absurd webcam-in-forest metaphor immediately makes an abstract idea vivid and shareable, drawing readers into the list."
+        }
+      ],
+      "months": 1,
+      "authors": 1
+    },
+    "myth · call-out": {
+      "wins": [
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 2.38,
+          "url": "https://www.linkedin.com/posts/maxpashman_pashmoney-activity-6983425774896758784-O8fI",
+          "firstLine": "Having a million bucks in the bank won't make you happy.",
+          "why": "The repeated contrast structure reframes what money actually buys, making readers question their own assumptions immediately."
+        }
+      ],
+      "months": 1,
+      "authors": 1
+    },
+    "story · explainer": {
+      "wins": [
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 3.7,
+          "url": "https://www.linkedin.com/posts/ramitsethi_in-my-experience-when-people-cross-150000-activity-7116090808646201345-KPF4",
+          "firstLine": "In my experience, when people cross $150,000 of income, they stop carefully tracking expenses. (This is fine! At $150K, ",
+          "why": "Opening with a specific income threshold makes readers instantly self-sort and wonder if they recognise themselves."
         }
       ],
       "months": 1,
@@ -641,6 +677,38 @@
           "url": "https://www.linkedin.com/posts/ramitsethi_im-really-proud-that-my-book-i-will-teach-activity-7096520788198989824-R4p_",
           "firstLine": "I'm really proud that my book, I Will Teach You To Be Rich, has been on the The New York Times Bestseller list for the p",
           "why": "Opens with a humble admission of past mistakes, creating curiosity about what went wrong."
+        },
+        {
+          "month": "2026-12",
+          "author": "Brian Feroldi",
+          "per1k": 0.29,
+          "url": "https://www.linkedin.com/posts/brianferoldi_good-investing-is-99-patience-and-1-action-activity-6980557051538108418-wsea",
+          "firstLine": "Good investing is 99% patience and 1% action.",
+          "why": "The bold claim reframes investing success as a character trait rather than skill, inviting reflection."
+        },
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 1.31,
+          "url": "https://www.linkedin.com/posts/maxpashman_the-idea-of-being-100-risk-free-is-impossible-activity-7069760742522028032-AfyB",
+          "firstLine": "The idea of being 100% risk free is impossible.",
+          "why": "Opening with 'impossible' challenges a common assumption and pulls readers in to find out what to do instead."
+        },
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 2.38,
+          "url": "https://www.linkedin.com/posts/maxpashman_pashmoney-activity-6983425774896758784-O8fI",
+          "firstLine": "Having a million bucks in the bank won't make you happy.",
+          "why": "The repeated contrast structure reframes what money actually buys, making readers question their own assumptions immediately."
+        },
+        {
+          "month": "2026-12",
+          "author": "Max Pashman, CFP®",
+          "per1k": 3.59,
+          "url": "https://www.linkedin.com/posts/maxpashman_credit-card-points-are-passive-income-activity-7038610466239111169-Ps9W",
+          "firstLine": "\"Credit card points are passive income\"",
+          "why": "Quoting a bad take as the hook triggers curiosity and a desire to see the rebuttal."
         }
       ],
       "months": 2,
@@ -719,6 +787,14 @@
           "url": "https://www.linkedin.com/posts/ramitsethi_look-at-this-csp-activity-7122612754368061440-rdse",
           "firstLine": "Today, I’m back to show you another couple’s REAL numbers. Let’s take a look at how much they make, their debt, and what",
           "why": "Opens by promising real numbers from a real couple, immediately making the content concrete and relatable."
+        },
+        {
+          "month": "2026-12",
+          "author": "Ramit Sethi",
+          "per1k": 3.7,
+          "url": "https://www.linkedin.com/posts/ramitsethi_in-my-experience-when-people-cross-150000-activity-7116090808646201345-KPF4",
+          "firstLine": "In my experience, when people cross $150,000 of income, they stop carefully tracking expenses. (This is fine! At $150K, ",
+          "why": "Opening with a specific income threshold makes readers instantly self-sort and wonder if they recognise themselves."
         }
       ],
       "months": 2,
