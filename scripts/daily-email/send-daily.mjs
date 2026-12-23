@@ -138,7 +138,7 @@ function toHtml(body, footerAddress) {
   const paras = body.split(/\n{2,}/).map((p) => {
     let h = esc(p).replace(/\n/g, '<br>');
     // Money Mondays: bold story headings and labels, small source lines.
-    h = h.replace(/^(\d\. .+)$/, '<strong>$1</strong>').replace(/^(What it means for you:|One thing to do this week:)/, '<strong>$1</strong>');
+    h = h.replace(/^## (.+)$/, '<strong>$1</strong>').replace(/^- /, '&bull; ').replace(/^(\d\. .+)$/, '<strong>$1</strong>').replace(/^(What it means for you:|What you can do:)/, '<strong>$1</strong>');
     if (/^(Source: .+|General information, not personal financial advice\.)$/.test(h)) h = `<span style="font-size:13px;color:#777;">${h}</span>`;
     h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#1C2A3A;font-weight:bold;">$1</a>');
     return `<p style="margin:0 0 16px;line-height:1.6;">${h}</p>`;
@@ -152,6 +152,7 @@ function toHtml(body, footerAddress) {
 }
 
 function toText(body, footerAddress) {
+  body = body.replace(/^## /gm, '');
   return `${body}\n\n--\nYou are getting this because you signed up at wayofwealthcoaching.com.\nUnsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}${footerAddress ? '\n' + footerAddress : ''}`;
 }
 
