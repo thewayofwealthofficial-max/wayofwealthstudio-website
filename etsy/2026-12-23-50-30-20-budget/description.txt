@@ -1,0 +1,27 @@
+Split every pay into needs, wants and savings, and see what is left to spend this month. A 50/30/20 budget spreadsheet for Excel and Google Sheets, in any currency.
+
+Log what you spend. Each category knows its group, so your split, left to spend and 6 charts update as you type. Not a 50/30/20 month? Switch to 70/20/10, 60/20/20 or your own split in one dropdown.
+
+See more of our Budget & Savings tools here: https://www.etsy.com/shop/WayofWealthStudio?section_id=57048064
+See the rest of our shop here: https://www.etsy.com/shop/WayofWealthStudio
+Paid every two weeks? Try our Biweekly Budget Spreadsheet: https://www.etsy.com/listing/4445235162
+Budgeting as a couple? Start with our Couples Money Conversation Starter: https://www.etsy.com/listing/4478858153
+
+WHAT'S INSIDE (9 TABS)
+- Dashboard: 9 cards, 6 charts, left to spend, your split vs target
+- Start Here, Settings (currency, split, categories), Transactions
+- Monthly Budget: needs, wants and savings tables, plan vs actual
+- Calendar of every expense, Goals and sinking funds, Year View with net worth
+- Monthly money check-in with guided reflection questions
+
+FIXED FROM BUYER REVIEWS
+- Lost setting up? A Start Here tab with 5 numbered steps, plus a short demo video on this listing.
+- Formulas breaking? Locked formulas, checked with 0 errors, no macros. Any Excel language.
+- Empty example? You get a filled EXAMPLE file and a BLANK file.
+- Calendar only shows bills? Ours shows every expense on its day.
+- No sense of progress? A savings growth line and net worth, month by month.
+
+DETAILS
+Digital download: 2 .xlsx files and a README PDF. Works in Excel 2016 or newer (no Microsoft 365 needed) and free Google Sheets. 12 months in one file. Nothing is posted to you.
+
+Photos use AI-made studio scenes; the product shown on the screens is the real file you download.
