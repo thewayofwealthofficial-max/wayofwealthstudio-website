@@ -1,7 +1,8 @@
 name: List Emails
 
 # The rhythm from 5 Nov 2026 (Joel: 2 a week, value only; Mon and Thu from 23 Dec 2026, ~8:00 UK), sent through Resend:
-#   Mon ~08:00 UK   Money Mondays, the week's money news (type 'news')
+#   Mon ~08:00 UK   Money Mondays, the week's money news (type 'news'). Goes to JOEL ONLY until he says yes (23 Dec 2026).
+#                   His yes = run this by hand with mode 'approved' and the draft's id. It sends that exact email.
 #   Thu ~08:00 UK   letter
 # (2 Nov to 5 Nov 2026 it was Sun 13:40 letter and Fri 07:47 Finance Fridays.)
 # Scheduled runs happen only when the repo variable DAILY_EMAIL_ENABLED is 'true'.
@@ -18,15 +19,19 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'dry (Telegram only), review (email Joel only) or live (send to the list)'
+        description: 'dry (Telegram only), review (email Joel only) live (send to the list; Money Mondays still goes to Joel only) or approved (send the draft Joel said yes to)'
         type: choice
-        options: [dry, review, live]
+        options: [dry, review, live, approved]
         default: dry
       type:
         description: 'Email type (auto = by weekday)'
         type: choice
         options: [auto, news, letter, post, fridays]
         default: auto
+      draft_id:
+        description: 'Only for approved: the id of the draft Joel said yes to'
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -57,6 +62,7 @@ jobs:
           # 5 Nov 2026 (Joel): scheduled emails send to the list automatically after the checks.
           DAILY_EMAIL_MODE: ${{ github.event_name != 'workflow_dispatch' && 'live' || inputs.mode }}
           EMAIL_TYPE: ${{ (github.event_name == 'workflow_dispatch' && inputs.type != 'auto') && inputs.type || '' }}
+          DRAFT_ID: ${{ inputs.draft_id }}
           TEST_EMAIL: joeleezekiel@gmail.com
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           # Copies MailerLite sign-ups and unsubscribes into Resend before each live send (audit fix, 27 Sep).

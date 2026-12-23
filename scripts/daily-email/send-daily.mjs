@@ -15,6 +15,9 @@
 // PRIVACY: this repo and its logs are public. Never print Fathom passages or draft bodies to the log.
 //
 // MODES (DAILY_EMAIL_MODE): dry = draft + check, Telegram only · review = email Joel only · live = the list
+//   approved = send one draft Joel has said yes to (DRAFT_ID), exactly as he read it, to the list
+// MONEY MONDAYS NEEDS JOEL'S YES (23 Dec 2026: "nothing reaches your list without your yes"). Whatever mode is asked for,
+// a newly written news email only ever goes to Joel. The one way to the list is mode 'approved'.
 // EMAIL_TYPE (optional): news | letter | post | fridays, overrides the weekday.
 
 import process from 'node:process';
@@ -28,12 +31,12 @@ import { checkDraft, clean } from './safety.mjs';
 import { recentJoelWords } from './fathom.mjs';
 import { pickTalk } from '../voice/talk.mjs';
 import { joelShare } from '../voice/own-words.mjs';
-import { findOrCreateAudience, addContact, listContacts, listBroadcasts, createBroadcast, sendBroadcast, setUnsubscribed } from './resend.mjs';
+import { rs, findOrCreateAudience, addContact, listContacts, listBroadcasts, createBroadcast, sendBroadcast, setUnsubscribed } from './resend.mjs';
 import { syncList } from './sync-list.mjs';
 import { draftNews } from './news.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const MODE = (process.env.DAILY_EMAIL_MODE || 'dry').toLowerCase().replace('test', 'review');
+let MODE = (process.env.DAILY_EMAIL_MODE || 'dry').toLowerCase().replace('test', 'review');
 const MODEL = process.env.DAILY_EMAIL_MODEL || 'claude-sonnet-4-6';
 const MAX_TRIES = 10; // 1 draft + 9 repairs (3 Nov 2026: 6 ran out on letters once the 35% floor came in)
 const MIN_OWN = 0.35;
@@ -156,12 +159,32 @@ function toText(body, footerAddress) {
   return `${body}\n\n--\nYou are getting this because you signed up at wayofwealthcoaching.com.\nUnsubscribe: {{{RESEND_UNSUBSCRIBE_URL}}}${footerAddress ? '\n' + footerAddress : ''}`;
 }
 
+// The draft Joel approved, read back from Resend. Only a finished review of Money Mondays will do.
+async function approvedDraft(key, id) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) throw new Error('Approving needs the id of the draft (DRAFT_ID).');
+  const b = await rs(key, `/broadcasts/${id}`);
+  if (!/^Review \d{4}-\d{2}-\d{2} news$/.test(b.name || '')) throw new Error('That id is not a Money Mondays draft sent to Joel.');
+  if (!b.subject || !b.html || !b.text) throw new Error('The approved draft came back incomplete. Nothing was sent.');
+  // The unsubscribe link must still be Resend's own blank, or every reader would get Joel's personal link.
+  if (![b.html, b.text].every((x) => x.includes('{{{RESEND_UNSUBSCRIBE_URL}}}'))) throw new Error('The approved draft has no working unsubscribe link. Nothing was sent.');
+  return { subject: b.subject.replace(/^\[DRAFT \w+\] /, ''), preview: b.preview_text || '', html: b.html, text: b.text };
+}
+
 async function main() {
   const resendKey = need('RESEND_API_KEY');
+  if (MODE === 'approved') {
+    const uk = ukParts();
+    if ((await listBroadcasts(resendKey)).some((b) => b.name === `List ${uk.iso} news` && b.status !== 'draft')) { console.log('Already sent to the list today. Nothing to do.'); return; }
+    const d = await approvedDraft(resendKey, process.env.DRAFT_ID || '');
+    MODE = 'live';
+    await deliver({ resendKey, uk, type: 'news', label: `news · approved by Joel · ${uk.weekday} ${uk.iso}`, subject: d.subject, preview: d.preview, html: d.html, text: d.text, shown: d.text });
+    return;
+  }
   const anthropicKey = need('ANTHROPIC_API_KEY');
   const uk = ukParts();
   const type = pickType(uk.weekday);
   if (!type) { console.log(`No list email on ${uk.weekday}.`); return; }
+  if (type === 'news' && MODE === 'live') MODE = 'review'; // needs Joel's yes, see the top of this file
   const phase = type === 'fridays' || type === 'news' ? 'teach' : pickPhase(uk);
   const theme = THEMES[`${uk.year}-${String(uk.month).padStart(2, '0')}`] || DEFAULT_THEME;
   console.log(`[${new Date().toISOString()}] ${uk.weekday} ${uk.iso} · type ${type} · phase ${phase} · mode ${MODE}`);
@@ -169,7 +192,7 @@ async function main() {
   // Review runs are guarded too (3 Nov 2026): the Netlify timer and GitHub's backup both fire, which sent Joel 2 drafts.
   // A review started by hand may run again the same day: it only ever goes to Joel (23 Dec 2026).
   if (MODE === 'live' || (MODE === 'review' && process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch')) {
-    const name = MODE === 'live' ? `List ${uk.iso}` : `Review ${uk.iso}`;
+    const name = MODE === 'live' ? `List ${uk.iso}` : `Review ${uk.iso}${type === 'news' ? ' news' : ''}`;
     const already = (await listBroadcasts(resendKey)).find((b) => (b.name || '') === name && b.status !== 'draft');
     if (already) { console.log('Already sent today. Nothing to do.'); return; }
   }
@@ -263,8 +286,17 @@ async function main() {
     return;
   }
 
-  // Send.
   const footerAddress = process.env.DAILY_EMAIL_FOOTER_ADDRESS || '';
+  await deliver({
+    resendKey, uk, type, label, subject: draft.subject, preview: draft.preview,
+    html: toHtml(tagListLinks(draft.body_plain), footerAddress),
+    text: toText(tagListLinks(draft.body_plain), footerAddress),
+    shown: `${draft.body_plain}${newsLinks}`,
+  });
+}
+
+// Send to Joel only (review) or to the list (live).
+async function deliver({ resendKey, uk, type, label, subject, preview, html, text, shown }) {
   const audienceId = await findOrCreateAudience(resendKey, MODE === 'review' ? 'Test' : (process.env.RESEND_AUDIENCE_NAME || 'General'));
   let syncNote = '';
   if (MODE === 'review') {
@@ -292,15 +324,15 @@ async function main() {
     audienceId,
     from: `${FROM_NAME} <${await senderEmail(resendKey)}>`,
     replyTo: 'joel@wayofwealthcoaching.com', // forwards to Joel's Gmail (Namecheap, set up 27 Sep)
-    subject: (MODE === 'review' ? `[DRAFT ${uk.weekday}] ` : '') + draft.subject,
-    previewText: draft.preview,
-    html: toHtml(tagListLinks(draft.body_plain), footerAddress),
-    text: toText(tagListLinks(draft.body_plain), footerAddress),
-    name: MODE === 'review' ? `Review ${uk.iso}` : `List ${uk.iso}`,
+    subject: (MODE === 'review' ? `[DRAFT ${uk.weekday}] ` : '') + subject,
+    previewText: preview,
+    html,
+    text,
+    name: MODE === 'review' ? `Review ${uk.iso}${type === 'news' ? ' news' : ''}` : `List ${uk.iso}${type === 'news' ? ' news' : ''}`,
   });
   await sendBroadcast(resendKey, id);
   console.log(`Broadcast sent (${MODE}).`);
-  await telegram(`📧 ${MODE === 'review' ? 'DRAFT sent to you only' : 'Sent to the list'} — ${label}\n\nSubject: ${draft.subject}\n\n${draft.body_plain}${newsLinks}\n\n${syncNote}`);
+  await telegram(`📧 ${MODE === 'review' ? 'DRAFT sent to you only' : 'Sent to the list'} — ${label}\n\nSubject: ${subject}\n\n${shown}\n\n${syncNote}${MODE === 'review' && type === 'news' ? `Your list gets nothing until you say yes. Draft id: ${id}` : ''}`);
 }
 
 main().catch(async (e) => {
