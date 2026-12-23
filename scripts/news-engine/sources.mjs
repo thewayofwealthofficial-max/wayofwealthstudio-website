@@ -58,10 +58,11 @@ function parseItems(xml, source, isTrends) {
   return items;
 }
 
-export async function gatherItems({ maxAgeHours = 60 } = {}) {
+// extraFeeds: more feeds for one caller only (Money Mondays adds worldwide ones, 23 Dec 2026).
+export async function gatherItems({ maxAgeHours = 60, extraFeeds = [] } = {}) {
   const all = [];
   const report = [];
-  await Promise.all(FEEDS.map(async (f) => {
+  await Promise.all([...FEEDS, ...extraFeeds].map(async (f) => {
     try {
       const xml = await get(f.url);
       const items = parseItems(xml, f.name, !!f.trends);
