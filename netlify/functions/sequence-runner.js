@@ -42,6 +42,14 @@ exports.handler = async (event) => {
       }
       if (state.done) continue;
 
+      // Newsletter sign-ups are on the weekly list from day one (Joel, 23 Dec 2026). This catches people who were
+      // already part-way through, and anyone the sign-up form couldn't add.
+      if (seqId === 'welcome-newsletter' && !state.weekly) {
+        try {
+          if (await core.joinWeekly(c.email, c.first_name)) { state.weekly = true; await store.setJSON(key, state); }
+        } catch (e) { report.errors.push(`${c.email}: weekly list ${e.message.slice(0, 100)}`); }
+      }
+
       const next = seq.emails.find((e) => !state.sent.includes(e.id));
       try {
         if (!next) {
@@ -76,6 +84,19 @@ exports.handler = async (event) => {
         const plannedGap = prev ? next.afterHours - prev.afterHours : 0;
         const minGap = plannedGap >= 12 ? 18 : 3;
         if (state.lastSentAt && Date.now() - Date.parse(state.lastSentAt) < minGap * HOUR) { report.skipped++; continue; }
+
+        if (seqId === 'welcome-newsletter') {
+          // Money Mondays and the Thursday letter land about 8am, so the welcome email waits for the afternoon.
+          if (['Mon', 'Thu'].includes(core.ukDay()) && hour < 16) { report.skipped++; continue; }
+          // Unsubscribing from a weekly email only marks the main list, so check it before every welcome email.
+          const g = await core.rs(`/audiences/${core.GENERAL_AUDIENCE}/contacts/${encodeURIComponent(c.email)}`);
+          if (g.ok && g.json && g.json.unsubscribed) {
+            await store.setJSON(key, { ...state, done: true, unsubscribedAt: new Date().toISOString() });
+            report.skipped++;
+            continue;
+          }
+          if (!g.ok && g.status !== 404) throw new Error(`main list check ${g.status}`);
+        }
 
         await core.sendEmail({ to: c.email, email: next, firstName: c.first_name, footerReason: seq.footerReason, tagSeq: `${seqId}_${next.id}` });
         state.sent.push(next.id);

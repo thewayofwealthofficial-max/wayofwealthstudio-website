@@ -7,6 +7,8 @@
 //   - What each person has been sent is kept in Netlify Blobs (store "sequences").
 //   - When the last email is sent, the person joins the main "General" list and gets the weekly emails.
 //     Keeping them off General until then means nobody gets a welcome email and a weekly email on the same day.
+//   - Except the newsletter form (Joel, 23 Dec 2026): they join General at sign-up, so Money Mondays starts on their
+//     first Monday. On list-email days (Mon, Thu) their welcome email waits until 4pm.
 //
 // Env: RESEND_API_KEY, UNSUBSCRIBE_SECRET, optional RESEND_AUDIENCE_ID (General).
 
@@ -109,6 +111,21 @@ async function sequenceAudienceId() {
 async function getContact(audienceId, email) {
   const r = await rs(`/audiences/${audienceId}/contacts/${encodeURIComponent(email)}`);
   return r.ok ? r.json : null;
+}
+
+// Puts someone on the weekly list. Never re-subscribes anyone who opted out. Returns false if it couldn't be done.
+async function joinWeekly(email, firstName) {
+  const path = `/audiences/${GENERAL_AUDIENCE}/contacts`;
+  const have = await rs(`${path}/${encodeURIComponent(email)}`);
+  if (have.ok) return true;
+  if (have.status !== 404) return false;
+  const made = await rs(path, { method: 'POST', body: { email, first_name: firstName || undefined, unsubscribed: false } });
+  return made.ok;
+}
+
+// UK weekday, "Mon" to "Sun".
+function ukDay(d = new Date()) {
+  return new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'Europe/London' }).format(d);
 }
 
 async function listContacts(audienceId) {
@@ -214,5 +231,5 @@ function ukHour(d = new Date()) {
 module.exports = {
   SEQUENCES, MAGNET_TO_SEQUENCE, GENERAL_AUDIENCE,
   rs, fromAddress, sequenceAudienceId, getContact, listContacts,
-  unsubToken, unsubUrl, render, sendEmail, parseResendDate, ukHour,
+  unsubToken, unsubUrl, render, sendEmail, parseResendDate, ukHour, ukDay, joinWeekly,
 };

@@ -125,6 +125,11 @@ async function startSequence({ event, email, name, seqId, vars = {} }) {
   }
   const enrolledAt = new Date().toISOString();
   await store.setJSON(key, { sent: [], enrolledAt });
+  // The newsletter form promises Money Mondays on Monday, so they join the weekly list now (Joel, 23 Dec 2026).
+  if (seqId === 'welcome-newsletter') {
+    const joined = await seq.joinWeekly(email, name ? String(name).trim().split(/\s+/)[0].slice(0, 60) : '').catch(() => false);
+    if (!joined) console.error('[lead-magnet-subscribe] not on the weekly list yet; the hourly runner will retry');
+  }
   const def = seq.SEQUENCES[seqId];
   const first = def.emails[0];
   // A sequence whose first email waits (the booking reminders) is left to the hourly runner.

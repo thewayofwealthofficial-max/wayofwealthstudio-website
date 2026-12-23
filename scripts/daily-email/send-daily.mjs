@@ -166,7 +166,8 @@ async function main() {
   console.log(`[${new Date().toISOString()}] ${uk.weekday} ${uk.iso} · type ${type} · phase ${phase} · mode ${MODE}`);
 
   // Review runs are guarded too (3 Nov 2026): the Netlify timer and GitHub's backup both fire, which sent Joel 2 drafts.
-  if (MODE === 'live' || MODE === 'review') {
+  // A review started by hand may run again the same day: it only ever goes to Joel (23 Dec 2026).
+  if (MODE === 'live' || (MODE === 'review' && process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch')) {
     const name = MODE === 'live' ? `List ${uk.iso}` : `Review ${uk.iso}`;
     const already = (await listBroadcasts(resendKey)).find((b) => (b.name || '') === name && b.status !== 'draft');
     if (already) { console.log('Already sent today. Nothing to do.'); return; }

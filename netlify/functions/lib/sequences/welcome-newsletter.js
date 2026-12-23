@@ -232,7 +232,7 @@ If you want to take that first step with me, book a free Cash Flow Session. It's
 
 **[Book your free Cash Flow Session here](https://wayofwealthcoaching.com/your-number/)**
 
-And if now's not the time, that's completely fine. From here you'll get Money Mondays every Monday, and a short letter from me every Thursday. I'm really glad you're here.
+And if now's not the time, that's completely fine. You'll keep getting Money Mondays every Monday, and a short letter from me every Thursday. I'm really glad you're here.
 
 Joel
 
