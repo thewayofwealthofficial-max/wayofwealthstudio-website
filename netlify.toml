@@ -3,12 +3,15 @@
 # Functions directory + the Fred approve route.
 
 [build]
-  command = "npm run build"
+  # deploy-commit.txt records which commit is live; the ignore rule below compares against it.
+  command = "npm run build && echo $COMMIT_REF > dist/deploy-commit.txt"
   publish = "dist"
   functions = "netlify/functions"
   # 6 Nov 2026: each production deploy costs 15 Netlify credits. Skip the build when a push only
   # changes bot/agent state files (LinkedIn, Fred, Reddit queue, scripts, workflows) and nothing the site serves.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- src public netlify astro.config.mjs package.json package-lock.json netlify.toml ':!src/content/reddit-queue.md'"
+  # 23 Dec 2026: compares with the LIVE commit, not $CACHED_COMMIT_REF. That one cancelled every build from 6 Nov,
+  # real changes included. If the live commit can't be read or found, git fails and the site builds (the safe way round).
+  ignore = "git diff --quiet $(curl -fsS -m 20 https://wayofwealthcoaching.com/deploy-commit.txt || echo unknown) $COMMIT_REF -- src public netlify astro.config.mjs package.json package-lock.json netlify.toml ':!src/content/reddit-queue.md'"
 
 # Route Fred's approve link to the function. Keeps the site pure-SSG
 # (Astro output stays in dist/) while giving us one dynamic endpoint.
