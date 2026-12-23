@@ -622,6 +622,25 @@
       "paragraphs": 8
     },
     "told150": false,
+    "outcome": "unchanged"
+  },
+  {
+    "date": "2026-12-23",
+    "sentAt": "2026-12-23T10:26:02.832Z",
+    "id": "b1f9da2be616bedb",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "c792d51a6aa9d5cb",
+    "outlier": "https://www.linkedin.com/posts/maxpashman_credit-card-points-are-passive-income-activity-7038610466239111169-Ps9W",
+    "photo": null,
+    "shape": {
+      "source": "watchlist",
+      "hook": "hot take",
+      "structure": "other",
+      "words": 16,
+      "paragraphs": 2
+    },
+    "told150": false,
     "outcome": "pending"
   }
 ]
