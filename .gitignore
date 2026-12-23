@@ -53,3 +53,4 @@ etsy/**/original_unzipped/
 etsy/**/side_benchmark.jpg
 etsy/**/side_mit.jpg
 etsy/**/__pycache__/
+etsy/**/review/
