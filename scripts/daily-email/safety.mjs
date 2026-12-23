@@ -25,7 +25,7 @@ const SPAMMY = ['act now', 'limited time', 'click here', 'free money', 'urgent',
   "this isn't spam", "this isn't junk", 'we hate spam', 'not junk', 'dear friend', 'miracle'];
 const RESEARCH_WORDS = /\b(studies show|study shows|research shows|research says|according to|survey|scientists?|a recent study)\b/i;
 
-const WORDS = { letter: [150, 340], post: [150, 340], fridays: [330, 640], news: [100, 520] };
+const WORDS = { letter: [150, 340], post: [150, 340], fridays: [330, 640], news: [100, 560] };
 
 export function clean(s) {
   return String(s || '').replace(/\s*—\s*/g, ', ').replace(/\s*–\s*/g, ', ').replace(/[ \t]+\n/g, '\n').trim();
