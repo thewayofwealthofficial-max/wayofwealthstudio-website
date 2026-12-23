@@ -1,0 +1,158 @@
+---
+// Newsletter landing page at /money-mondays/ (Joel, 23 Dec 2026; it was the home page for a few hours that day). One goal: join the newsletter. No menu, no other asks.
+// Layout follows lab.heydominik.com/analyze (Joel's pick), in our colours. One clean font (Inter), no italics.
+// Links to /#start go to the sign-up form on the home page, not here.
+import Layout from '../layouts/LandingLayout.astro';
+import { LINKS } from '../config/links';
+import MoneyMondaysForm from '../components/MoneyMondaysForm.astro';
+import { orgAndPerson } from '../config/schema';
+
+const title = "Money Mondays | Money news and what it means for you";
+const description = "Every week I break down the big money changes happening around the world, what they mean for you, and what you can actually do about them. Free.";
+
+// Short version of the sample below. £152 a year on £10,000 = the £360 needed to keep up, minus the £208 earned.
+const ROWS = [
+  { t: "Energy up 26%", tag: "+£37 a month" },
+  { t: "Interest rates stuck at 4%", tag: "Check your deal" },
+  { t: "Prices beating your savings", tag: "-£152 on £10,000" },
+];
+
+// Sample issue: Joel's own (23 Dec 2026). Figures checked that day against the sources named under each item.
+const ITEMS = [
+  {
+    h: "Energy is going up 26%",
+    p: "From 1 January, a typical home's yearly bill goes from £1,723 to £2,166.",
+    you: "about £37 more a month, if you're on a standard variable tariff. If you work from home, you may feel it more. Add it to your January budget now.",
+    src: "Ofgem",
+  },
+  {
+    h: "Interest rates stayed at 4%, just",
+    p: "The Bank of England split 5 to 4, and the four wanted a rise. February could still bring one.",
+    you: "nothing changes today if you have a fixed mortgage. If your deal ends in 2027, find the end date this week.",
+    src: "Bank of England",
+  },
+  {
+    h: "Prices are still rising faster than most savings",
+    p: "Inflation is 3.6%, while easy-access accounts pay 2.08% on average.",
+    you: "£10,000 at that rate earns about £208 a year, but you'd need about £360 to keep up. Check what yours pays.",
+    src: "ONS, Generation Money",
+  },
+];
+---
+<Layout title={title} description={description} canonical={`${LINKS.siteUrl.replace(/\/$/, '')}/money-mondays/`} jsonLd={orgAndPerson} bare>
+<div class="mm">
+  <header class="mm-top">
+    <img src="/images/joel-headshot-600.webp" width="600" height="883" alt="" />
+    <div>
+      <p class="mm-name">Joel Ezekiel</p>
+      <p class="mm-cred">MSc Behavioural Economics | Qualified Financial Planner</p>
+    </div>
+    <p class="mm-brand">Way of <span>Wealth</span></p>
+  </header>
+
+  <div class="mm-grid">
+    <div class="mm-intro">
+      <p class="mm-pill">Money Mondays: free weekly newsletter</p>
+      <h1>See how world events are quietly draining <span>your bank account.</span></h1>
+      <p class="mm-sub">Every week I break down the big money changes happening around the world, <b>what they mean for you</b>, and <b>what you can actually do about them</b>.</p>
+    </div>
+
+    <div class="mm-card" id="start">
+      <MoneyMondaysForm />
+      <p class="mm-small">Free. You'll also get a short letter from me on Thursdays. Unsubscribe any time. <a href="/privacy/">Privacy</a></p>
+    </div>
+
+    <div class="mm-proof">
+      <div class="mm-mail">
+        <p class="mm-chip">Sample issue</p>
+        <p class="mm-subject">Your energy bill is about to make you BROKE!</p>
+        <ul>
+          {ROWS.map((r) => <li><span>{r.t}</span><b>{r.tag}</b></li>)}
+        </ul>
+      </div>
+      <div class="mm-what">
+        <p><b>Your Monday email looks like this.</b> The big money changes, what they mean for you, and what you can do.</p>
+        <ul>
+          <li>What happened, in plain English</li>
+          <li>What it does to your money</li>
+          <li>What you can do to adjust and come out better</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="mm-full">
+      <summary>Read the full sample</summary>
+      <article>
+        <h2>Your energy bill is about to make you BROKE!</h2>
+        <p>Morning,</p>
+        <p>Three bits of money news, and what they mean for you.</p>
+        {ITEMS.map((i, n) => (
+          <section>
+            <h3>{n + 1}. {i.h}</h3>
+            <p>{i.p}</p>
+            <p><b>What it means for you:</b> {i.you}</p>
+            <p class="mm-src">Source: {i.src}</p>
+          </section>
+        ))}
+        <p><b>One thing to do this week:</b> pick one of these and spend ten minutes on it. Avoiding the number usually feels worse than knowing it.</p>
+        <p>Joel</p>
+        <p class="mm-src">Sample from December 2026. General information, not personal financial advice.</p>
+      </article>
+    </details>
+  </div>
+
+  <footer class="mm-foot">© {new Date().getFullYear()} Way of Wealth</footer>
+</div>
+</Layout>
+
+<style>
+  .mm { min-height: 100vh; background: var(--color-navy-deep); color: var(--color-cream); font-family: var(--font-ui); padding: 2.5rem max(1rem, calc((100vw - 976px) / 2)) 2rem; }
+  .mm b { font-weight: 600; color: var(--color-cream); }
+
+  .mm-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2.75rem; }
+  .mm-top img { width: 40px; height: 40px; flex: none; border-radius: 50%; object-fit: cover; object-position: center 12%; }
+  .mm-name { font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+  .mm-cred { font-size: 0.78rem; line-height: 1.4; color: rgba(245, 240, 232, 0.68); }
+  .mm-brand { margin-left: auto; font-size: 0.95rem; font-weight: 600; white-space: nowrap; color: rgba(245, 240, 232, 0.8); }
+  .mm-brand span { color: var(--color-gold); }
+
+  .mm-pill { display: inline-block; font-size: 0.8rem; font-weight: 600; color: var(--color-gold-hover); background: rgba(196, 162, 101, 0.12); border: 1px solid rgba(196, 162, 101, 0.4); border-radius: 99px; padding: 0.35rem 0.85rem; margin-bottom: 1.1rem; }
+  .mm h1 { font-size: clamp(2.1rem, 4.2vw, 3rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 1.2rem; text-wrap: balance; }
+  .mm h1 span { color: var(--color-gold); }
+  .mm-sub { font-size: 1.05rem; line-height: 1.6; color: rgba(245, 240, 232, 0.76); }
+
+  .mm-card { background: var(--color-navy); border: 1px solid rgba(196, 162, 101, 0.4); border-radius: 16px; padding: 1.5rem; margin: 2.25rem 0 3rem; scroll-margin-top: 1.5rem; }
+  .mm-small { font-size: 0.8rem; line-height: 1.5; text-align: center; color: rgba(245, 240, 232, 0.7); margin-top: 1rem; }
+
+  .mm-proof { display: grid; gap: 1.5rem; }
+  .mm-mail { background: var(--color-navy); border: 1px solid rgba(245, 240, 232, 0.16); border-radius: 16px; padding: 1.1rem; }
+  .mm-chip { font-size: 0.75rem; color: rgba(245, 240, 232, 0.7); margin-bottom: 0.35rem; }
+  .mm-subject { font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.9rem; }
+  .mm-mail ul, .mm-what ul { list-style: none; display: grid; gap: 0.5rem; }
+  .mm-mail li { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; background: var(--color-navy-deep); border-radius: 9px; padding: 0.55rem 0.7rem; font-size: 0.84rem; line-height: 1.35; }
+  .mm-mail li b { flex: none; font-size: 0.76rem; color: var(--color-gold-hover); }
+  .mm-what { font-size: 0.95rem; line-height: 1.6; color: rgba(245, 240, 232, 0.72); align-self: center; }
+  .mm-what ul { margin-top: 0.8rem; }
+  .mm-what li { position: relative; padding-left: 1.6rem; }
+  .mm-what li::before { content: '✓'; position: absolute; left: 0; color: var(--color-gold); font-weight: 700; }
+
+  .mm-full { margin-top: 1.75rem; border-top: 1px solid rgba(245, 240, 232, 0.16); padding-top: 1.25rem; }
+  .mm-full summary { cursor: pointer; font-size: 0.95rem; font-weight: 600; color: var(--color-gold-hover); }
+  .mm-full article { background: #fff; color: var(--color-charcoal); border-radius: 12px; padding: 1.5rem 1.25rem; margin-top: 1.1rem; }
+  .mm-full article b { color: var(--color-navy); }
+  .mm-full h2 { font-size: 1.3rem; line-height: 1.3; color: var(--color-navy); margin-bottom: 1.1rem; }
+  .mm-full h3 { font-size: 1.02rem; color: var(--color-navy); margin: 1.6rem 0 0.35rem; }
+  .mm-full article p { font-size: 0.98rem; line-height: 1.6; margin-bottom: 0.75rem; }
+  .mm-full section:last-of-type { margin-bottom: 1.6rem; }
+  .mm-full article .mm-src { font-size: 0.8rem; color: var(--color-slate); }
+
+  .mm-foot { margin-top: 3rem; font-size: 0.78rem; color: rgba(245, 240, 232, 0.6); }
+
+  @media (min-width: 900px) {
+    .mm { padding-top: 4rem; }
+    .mm-grid { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 4rem; align-items: start; }
+    .mm-intro, .mm-proof, .mm-full { grid-column: 1; }
+    .mm-card { grid-column: 2; grid-row: 1; margin: 0; }
+    .mm-proof { grid-template-columns: 290px 1fr; margin-top: 3.5rem; }
+  }
+</style>
