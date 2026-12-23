@@ -179,7 +179,7 @@ async function main() {
     // Money Mondays has its own sources, checks and repairs. No call passages go into it.
     const r = await draftNews({ apiKey: anthropicKey, model: MODEL, dateStr: uk.iso });
     draft = r.draft; bestProblems = r.problems;
-    newsLinks = '\n\nWhere the news came from (only you see this):\n' + r.stories.map((s, i) => `${i + 1}. ${s.link}`).join('\n');
+    newsLinks = '\n\nWhere the news came from (only you see this):\n' + [...r.stories.map((s, i) => `${i + 1}. ${s.link}`), ...(r.background || []).map((s) => `Also read: ${s.link}`)].join('\n');
   } else {
   // Inputs.
   let shape = null;
