@@ -11,11 +11,14 @@ interface Props {
   ogImage?: string;
   canonical?: string;
   articleSchema?: Record<string, unknown>;
+  jsonLd?: Record<string, unknown>;
   bodyClass?: string;
   noindex?: boolean;
+  /** Page brings its own header and footer (the home page). */
+  bare?: boolean;
 }
 
-const { title, description, ogImage, canonical, articleSchema, bodyClass, noindex } = Astro.props;
+const { title, description, ogImage, canonical, articleSchema, jsonLd, bodyClass, noindex, bare } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -32,25 +35,26 @@ const { title, description, ogImage, canonical, articleSchema, bodyClass, noinde
     ogImage={ogImage}
     canonical={canonical}
     articleSchema={articleSchema}
+    jsonLd={jsonLd}
     noindex={noindex}
   />
 </head>
 <body class={bodyClass}>
 
 <!-- LANDING: logo only, no nav links — one goal per page, no exits. -->
-<header class="lp-header">
+{!bare && <header class="lp-header">
   <a href="/" class="nav-logo" aria-label="Way of Wealth">Way of <em>Wealth</em></a>
-</header>
+</header>}
 
 <main>
   <slot />
 </main>
 
 <!-- Minimal footer: credential + copyright only. No links out. -->
-<footer class="lp-footer">
+{!bare && <footer class="lp-footer">
   <div class="lp-footer-cred">MSc Behavioural Economics&nbsp;|&nbsp;Qualified Financial Planner</div>
   <div class="lp-footer-copy">© {new Date().getFullYear()} Way of Wealth</div>
-</footer>
+</footer>}
 
 <script is:inline>
   // Reveal-on-scroll (shared behaviour; harmless if a page has no .reveal elements).

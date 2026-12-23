@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // List emails, sent through Resend. From 2 Nov 2026 (Joel: 2 a week, value only, no ask);
 // 5 Nov 2026: Tue and Thu ~8:00 UK (Joel), was Sun and Fri:
-//   Tue  letter   (shape: Denise Duffield-Thomas's Tue/Sun emails)
-//   Thu  fridays  (The Thursday Money Note, shape: Mind Money Balance's weekly newsletter; type id kept)
+//   Thu  letter   (shape: Denise Duffield-Thomas's Tue/Sun emails)
+//   Mon  news     (Money Mondays, 23 Dec 2026: the week's money news and what it means for you. See news.mjs)
+//   The old story-led weekly note (type 'fridays') is off the timetable; it can still be run by hand.
 // Monthly cycle (Denise): open the theme, teach, check in. The push in the last 9 days is off until the offer is set.
 //
 //   1. work out today's email type and month phase
@@ -14,7 +15,7 @@
 // PRIVACY: this repo and its logs are public. Never print Fathom passages or draft bodies to the log.
 //
 // MODES (DAILY_EMAIL_MODE): dry = draft + check, Telegram only · review = email Joel only · live = the list
-// EMAIL_TYPE (optional): letter | post | fridays, overrides the weekday.
+// EMAIL_TYPE (optional): news | letter | post | fridays, overrides the weekday.
 
 import process from 'node:process';
 import { readdir, readFile } from 'node:fs/promises';
@@ -29,6 +30,7 @@ import { pickTalk } from '../voice/talk.mjs';
 import { joelShare } from '../voice/own-words.mjs';
 import { findOrCreateAudience, addContact, listContacts, listBroadcasts, createBroadcast, sendBroadcast, setUnsubscribed } from './resend.mjs';
 import { syncList } from './sync-list.mjs';
+import { draftNews } from './news.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MODE = (process.env.DAILY_EMAIL_MODE || 'dry').toLowerCase().replace('test', 'review');
@@ -69,7 +71,7 @@ function ukParts(d = new Date()) {
 
 function pickType(weekday) {
   if (process.env.EMAIL_TYPE) return process.env.EMAIL_TYPE;
-  return { Tue: 'letter', Thu: 'fridays' }[weekday] || null;
+  return { Mon: 'news', Thu: 'letter' }[weekday] || null;
 }
 
 function pickPhase({ day }) {
@@ -135,6 +137,9 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, 
 function toHtml(body, footerAddress) {
   const paras = body.split(/\n{2,}/).map((p) => {
     let h = esc(p).replace(/\n/g, '<br>');
+    // Money Mondays: bold story headings and labels, small source lines.
+    h = h.replace(/^(\d\. .+)$/, '<strong>$1</strong>').replace(/^(What it means for you:|One thing to do this week:)/, '<strong>$1</strong>');
+    if (/^(Source: .+|General information, not personal financial advice\.)$/.test(h)) h = `<span style="font-size:13px;color:#777;">${h}</span>`;
     h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#1C2A3A;font-weight:bold;">$1</a>');
     return `<p style="margin:0 0 16px;line-height:1.6;">${h}</p>`;
   }).join('\n');
@@ -156,7 +161,7 @@ async function main() {
   const uk = ukParts();
   const type = pickType(uk.weekday);
   if (!type) { console.log(`No list email on ${uk.weekday}.`); return; }
-  const phase = type === 'fridays' ? 'teach' : pickPhase(uk);
+  const phase = type === 'fridays' || type === 'news' ? 'teach' : pickPhase(uk);
   const theme = THEMES[`${uk.year}-${String(uk.month).padStart(2, '0')}`] || DEFAULT_THEME;
   console.log(`[${new Date().toISOString()}] ${uk.weekday} ${uk.iso} · type ${type} · phase ${phase} · mode ${MODE}`);
 
@@ -167,6 +172,13 @@ async function main() {
     if (already) { console.log('Already sent today. Nothing to do.'); return; }
   }
 
+  let draft = null, problems = [], best = null, bestProblems = null, newsLinks = '';
+  if (type === 'news') {
+    // Money Mondays has its own sources, checks and repairs. No call passages go into it.
+    const r = await draftNews({ apiKey: anthropicKey, model: MODEL, dateStr: uk.iso });
+    draft = r.draft; bestProblems = r.problems;
+    newsLinks = '\n\nWhere the news came from (only you see this):\n' + r.stories.map((s, i) => `${i + 1}. ${s.link}`).join('\n');
+  } else {
   // Inputs.
   let shape = null;
   try { shape = await shapeReference(type); } catch (e) { console.error('Shape reference unavailable: ' + e.message); }
@@ -197,7 +209,7 @@ async function main() {
   // Draft + checks.
   // One full draft, then repairs that change ONLY what the checks flagged, starting from the best draft so far.
   // Writing a fresh email each time kept creating new problems (same fix as the blog robots, 29 Sep).
-  let draft = null, problems = [], feedback = '', best = null, bestProblems = null;
+  let feedback = '';
   for (let attempt = 1; attempt <= MAX_TRIES; attempt++) {
     if (best) feedback = `\n\nHere is your previous draft. It failed these checks:\n- ${bestProblems.join('\n- ')}\n\nFix ONLY those problems. Keep every other sentence exactly as it is. Return the whole email as the same JSON.\n\n${JSON.stringify(best)}`;
     let d;
@@ -236,14 +248,15 @@ async function main() {
     if (!problems.length) { draft = candidate; break; }
     if (!best || problems.length <= bestProblems.length) { best = candidate; bestProblems = problems; }
   }
+  } // end of the letter / post / fridays path
   if (!draft) {
-    await telegram(`⏭ ${type} email for ${uk.iso} SKIPPED. It failed the safety checks after 1 draft and ${MAX_TRIES - 1} repairs:\n- ${(bestProblems || problems).join('\n- ')}\n\nNothing was sent.`);
+    await telegram(`⏭ ${type} email for ${uk.iso} SKIPPED. It failed the safety checks after several repairs:\n- ${(bestProblems || problems).join('\n- ')}\n\nNothing was sent.`);
     process.exit(1);
   }
 
   const label = `${type} · ${phase} · ${uk.weekday} ${uk.iso}`;
   if (MODE === 'dry') {
-    await telegram(`📝 DRY RUN (nothing sent) — ${label}\n\nSubject: ${draft.subject}\nPreview: ${draft.preview}\n\n${draft.body_plain}`);
+    await telegram(`📝 DRY RUN (nothing sent) — ${label}\n\nSubject: ${draft.subject}\nPreview: ${draft.preview}\n\n${draft.body_plain}${newsLinks}`);
     console.log('Dry run done. Draft sent to Telegram only.');
     return;
   }
@@ -285,7 +298,7 @@ async function main() {
   });
   await sendBroadcast(resendKey, id);
   console.log(`Broadcast sent (${MODE}).`);
-  await telegram(`📧 ${MODE === 'review' ? 'DRAFT sent to you only' : 'Sent to the list'} — ${label}\n\nSubject: ${draft.subject}\n\n${draft.body_plain}\n\n${syncNote}`);
+  await telegram(`📧 ${MODE === 'review' ? 'DRAFT sent to you only' : 'Sent to the list'} — ${label}\n\nSubject: ${draft.subject}\n\n${draft.body_plain}${newsLinks}\n\n${syncNote}`);
 }
 
 main().catch(async (e) => {

@@ -68,7 +68,7 @@ export function sitePaths() {
 // The main site pages (not every blog post), for the prompts.
 export const MAIN_PAGES = [
   ['/', 'home page'],
-  ['/#start', 'join The Thursday Money Note, the free newsletter'],
+  ['/#start', 'join Money Mondays, the free newsletter'],
   ['/coaching/', 'The Money Story Method, the 12-week 1:1 programme'],
   ['/coaching/#apply', 'apply for coaching and book a call'],
   ['/your-number/', 'the free Cash Flow Session'],

@@ -25,7 +25,7 @@ const SPAMMY = ['act now', 'limited time', 'click here', 'free money', 'urgent',
   "this isn't spam", "this isn't junk", 'we hate spam', 'not junk', 'dear friend', 'miracle'];
 const RESEARCH_WORDS = /\b(studies show|study shows|research shows|research says|according to|survey|scientists?|a recent study)\b/i;
 
-const WORDS = { letter: [150, 340], post: [150, 340], fridays: [330, 640] };
+const WORDS = { letter: [150, 340], post: [150, 340], fridays: [330, 640], news: [200, 420] };
 
 export function clean(s) {
   return String(s || '').replace(/\s*—\s*/g, ', ').replace(/\s*–\s*/g, ', ').replace(/[ \t]+\n/g, '\n').trim();
@@ -72,12 +72,14 @@ export function checkDraft({ subject, preview, body_plain }, { type, phase, allo
   const pLen = [...String(preview || '').trim()].length;
   if (pLen < 40 || pLen > 90) problems.push(`Preview is ${pLen} characters; it needs 40 to 90.`);
   if (norm(preview).includes(norm(subject)) || norm(subject).includes(norm(preview))) problems.push('Preview repeats the subject. It should add to it.');
-  if (/[A-Z]{4,}/.test(subject)) problems.push('Subject shouts in capitals.');
-  if (/!/.test(subject)) problems.push('Subject uses an exclamation mark.');
+  // Money Mondays may dramatise its hook: one word in capitals and one exclamation mark (Joel, 23 Dec 2026).
+  const news = type === 'news';
+  if ((subject.match(/[A-Z]{4,}/g) || []).length > (news ? 1 : 0)) problems.push('Subject shouts in capitals.');
+  if ((subject.match(/!/g) || []).length > (news ? 1 : 0)) problems.push(news ? 'Subject has more than one exclamation mark.' : 'Subject uses an exclamation mark.');
   // Capitals: letters in all-capital words (2+ letters, common short forms allowed) under 10% in the subject, 3% in the body.
   const OK_CAPS = /^(UK|US|VAT|HMRC|QFP|MSC|PS|OK|TV|ID|PAYE|ISA|USA|EU)$/;
   const capsShare = (s) => { const letters = (s.match(/[A-Za-z]/g) || []).length; const shout = (s.match(/\b[A-Z]{2,}\b/g) || []).filter((w) => !OK_CAPS.test(w)).join('').length; return letters ? shout / letters : 0; };
-  if (capsShare(subject) >= 0.1) problems.push('Subject has too many capitals (keep under 10%).');
+  if (!news && capsShare(subject) >= 0.1) problems.push('Subject has too many capitals (keep under 10%).');
   if (capsShare(body_plain) >= 0.03) problems.push('Body shouts in capitals (keep all-capital words under 3% of letters).');
   if ((body_plain.match(/!/g) || []).length > 1) problems.push('More than one exclamation mark in the body. Zero is best.');
   const fillers = (body_plain.match(/\b(genuinely|actually|really|literally)\b/gi) || []).length;
@@ -85,8 +87,8 @@ export function checkDraft({ subject, preview, body_plain }, { type, phase, allo
 
   // "push_pitch" is the PHASE (the Tuesday invitation in a month's last 9 days), not the type. Checking
   // type here blocked the one email the price belongs in (bug found 27 Sep).
-  if (phase !== 'push_pitch' && /£\s?(1,?000|500|334)\b/.test(body_plain)) problems.push('Mentions the coaching price. The price only goes in the push invitation email (Joel, 2026-09-25).');
-  if (RESEARCH_WORDS.test(body_plain)) problems.push('Makes a research or study claim, which is not allowed unless it came from the input.');
+  if (!news && phase !== 'push_pitch' && /£\s?(1,?000|500|334)\b/.test(body_plain)) problems.push('Mentions the coaching price. The price only goes in the push invitation email (Joel, 2026-09-25).');
+  if (!news && RESEARCH_WORDS.test(body_plain)) problems.push('Makes a research or study claim, which is not allowed unless it came from the input.');
   const figures = body_plain.match(/(?:£|\$|€)\s?\d[\d,.]*k?|\d[\d,.]*\s?(?:%|per ?cent)/gi) || [];
   const src = norm(sourceText).replace(/,/g, '');
   for (const f of figures) {
@@ -110,7 +112,7 @@ export function checkDraft({ subject, preview, body_plain }, { type, phase, allo
   if (/\b(suicid\w*|self[- ]harm|overdos\w*|rehab)\b/i.test(all)) problems.push('Touches suicide, self-harm, overdose or rehab. Never in a list email.');
   // Capitalised names that appear in Joel's call passages (partners, exes, friends, firms) must not reach the email.
   if (passagesText) {
-    const ALLOW = new Set(['Joel', 'I', 'Money', 'Story', 'Method', 'Reset', 'Tool', 'Finance', 'Fridays', 'Note', 'Way', 'Wealth', 'Friday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Deliveroo', 'Uber', 'Instagram', 'Christmas', 'MSc', 'Behavioural', 'Economics', 'Qualified', 'Financial', 'Planner', 'Book', 'Know', 'Try', 'One', 'Read', 'Hey', 'P', 'S']);
+    const ALLOW = new Set(['Joel', 'I', 'Money', 'Story', 'Method', 'Reset', 'Tool', 'Finance', 'Fridays', 'Mondays', 'Note', 'Way', 'Wealth', 'Friday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Saturday', 'Deliveroo', 'Uber', 'Instagram', 'Christmas', 'MSc', 'Behavioural', 'Economics', 'Qualified', 'Financial', 'Planner', 'Book', 'Know', 'Try', 'One', 'Read', 'Hey', 'P', 'S']);
     const COMMON = /^(The|And|But|So|When|There|Not|Yeah|Right|Tell|Week|God|Jesus|Okay|Yes|No|This|That|What|Why|How|Now|Then|Just|Like|January|February|March|April|May|June|July|August|September|October|November|December|Saturdays|Sundays|North|Star|Hebrew|South|Africa|Israel|Italy|America|England|London)$/;
     const midSentence = (s) => new Set((s.match(/(?<=[a-z,] )[A-Z][a-z]{2,}\b/g) || []).filter((w) => !ALLOW.has(w) && !COMMON.test(w)));
     const inCalls = midSentence(passagesText);

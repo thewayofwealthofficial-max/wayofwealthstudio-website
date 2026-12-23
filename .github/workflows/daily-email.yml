@@ -1,8 +1,8 @@
 name: List Emails
 
-# The rhythm from 5 Nov 2026 (Joel: 2 a week, value only, Tue and Thu ~8:00 UK), sent through Resend:
-#   Tue ~08:00 UK   letter
-#   Thu ~08:00 UK   The Thursday Money Note
+# The rhythm from 5 Nov 2026 (Joel: 2 a week, value only; Mon and Thu from 23 Dec 2026, ~8:00 UK), sent through Resend:
+#   Mon ~08:00 UK   Money Mondays, the week's money news (type 'news')
+#   Thu ~08:00 UK   letter
 # (2 Nov to 5 Nov 2026 it was Sun 13:40 letter and Fri 07:47 Finance Fridays.)
 # Scheduled runs happen only when the repo variable DAILY_EMAIL_ENABLED is 'true'.
 # Scheduled runs send live to the list (Joel, 5 Nov 2026). Manual runs pick a mode: dry, review or live.
@@ -10,7 +10,7 @@ name: List Emails
 
 on:
   schedule:
-    - cron: '10 8 * * 2'
+    - cron: '10 8 * * 1'
     - cron: '10 8 * * 4'
   # Netlify's email-dispatch function starts it on time (GitHub's cron above runs hours late; kept as a backup).
   repository_dispatch:
@@ -25,7 +25,7 @@ on:
       type:
         description: 'Email type (auto = by weekday)'
         type: choice
-        options: [auto, letter, post, fridays]
+        options: [auto, news, letter, post, fridays]
         default: auto
 
 permissions:

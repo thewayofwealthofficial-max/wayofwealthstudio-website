@@ -3,9 +3,9 @@ import { LINKS } from '../config/links';
 ---
 <form class="nl-form" data-endpoint={LINKS.leadMagnetApi} novalidate>
   <div class="nl-row">
-    <label class="nl-sr" for="nl-email">Your email</label>
+    <label for="nl-email">Start with your email</label>
     <input id="nl-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
-    <button type="submit" class="btn-primary btn-primary-lg nl-btn">Join the Thursday Money Note</button>
+    <button type="submit" class="nl-btn">Send me Money Mondays <span aria-hidden="true">→</span></button>
   </div>
   <div class="nl-hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
   <p class="nl-msg" role="status" aria-live="polite"></p>
@@ -33,7 +33,7 @@ import { LINKS } from '../config/links';
         if (res.ok) {
           form.querySelector('.nl-row').style.display = 'none';
           msg.className = 'nl-msg nl-ok';
-          msg.textContent = "You're on the list. The next Thursday Money Note will land in your inbox.";
+          msg.textContent = "You're on the list. Money Mondays will land in your inbox on Monday.";
         } else {
           msg.className = 'nl-msg nl-err';
           msg.textContent = data.error || 'Something went wrong. Please try again, or email joel@wayofwealthcoaching.com.';
@@ -49,14 +49,18 @@ import { LINKS } from '../config/links';
 </script>
 
 <style>
-  .nl-form { max-width: 520px; margin: 0 auto; }
-  .nl-row { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
-  .nl-row input[type="email"] { flex: 1 1 250px; min-width: 0; padding: 1rem 1.1rem; font-family: var(--font-ui); font-size: 1rem; border: 1px solid rgba(196, 162, 101, 0.6); border-radius: 6px; background: rgba(245, 240, 232, 0.96); color: var(--color-charcoal); }
-  .nl-row input[type="email"]:focus { outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(196, 162, 101, 0.25); }
+  .nl-row { display: flex; flex-direction: column; gap: 1rem; }
+  .nl-row label { font-family: var(--font-ui); font-size: 0.85rem; font-weight: 500; color: rgba(245, 240, 232, 0.8); margin-bottom: -0.5rem; }
+  .nl-row input[type="email"] { width: 100%; padding: 0.9rem 1rem; font-family: var(--font-ui); font-size: 1rem; border: 1px solid rgba(245, 240, 232, 0.28); border-radius: 12px; background: var(--color-navy-deep); color: var(--color-cream); }
+  .nl-row input[type="email"]::placeholder { color: rgba(245, 240, 232, 0.55); }
+  .nl-row input[type="email"]:focus { outline: none; border-color: var(--color-gold); box-shadow: 0 0 0 3px rgba(196, 162, 101, 0.3); }
+  .nl-btn { width: 100%; padding: 0.95rem 1rem; font-family: var(--font-ui); font-size: 1rem; font-weight: 600; border: none; border-radius: 12px; background: var(--color-gold); color: var(--color-navy-deep); cursor: pointer; transition: background 0.2s; }
+  .nl-btn:hover { background: var(--color-gold-hover); }
+  .nl-btn:focus-visible { outline: 3px solid var(--color-cream); outline-offset: 2px; }
   .nl-btn:disabled { opacity: 0.6; cursor: default; }
   .nl-hp { position: absolute; left: -9999px; opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
-  .nl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .nl-msg { min-height: 1.4rem; margin: 1rem 0 0; font-family: var(--font-ui); font-size: 0.95rem; color: rgba(245, 240, 232, 0.85); text-align: center; }
+  .nl-msg { font-family: var(--font-ui); font-size: 0.95rem; line-height: 1.5; color: rgba(245, 240, 232, 0.85); text-align: center; }
+  .nl-msg:not(:empty) { margin-top: 1rem; }
   .nl-ok { color: var(--color-gold-subtle); font-size: 1.05rem; }
   .nl-err { color: #F0A9A4; }
 </style>

@@ -1,4 +1,4 @@
-// Welcome sequence for new sign-ups to The Thursday Money Note (form key finance-fridays).
+// Welcome sequence for new sign-ups to Money Mondays (form key finance-fridays).
 // Shape copied from Ramit Sethi's 7-email welcome (18-23 Apr 2026), letter style like Denise
 // Duffield-Thomas and Mind Money Balance (bold text links, no buttons). Content is Joel's own:
 // the £150k story from his dictated voice memo, the gym story from his memo, Josh's quote from his
@@ -6,32 +6,30 @@
 //
 // afterHours = hours after sign-up. Email 1 goes instantly from the sign-up form.
 
-const CALL = 'https://calendly.com/thewayofwealth-official/20min';
-// 9 Oct 2026 (Joel): one ask everywhere = the Cash Flow Session. Ask lines below now point here.
-const SESSION = 'https://wayofwealthcoaching.com/your-number/';
-const RESET = 'https://wayofwealthcoaching.com/reset';
+// 23 Dec 2026: rewritten for high earners with irregular income, approved by Joel
+// (research/2026-12-23-welcome-emails-high-earners). The one ask is the free Cash Flow Session, emails 5 to 7.
 
 module.exports = {
-  footerReason: 'you signed up for The Thursday Money Note at wayofwealthcoaching.com',
+  footerReason: 'you signed up for Money Mondays at wayofwealthcoaching.com',
   emails: [
     {
       id: '01-welcome',
       afterHours: 0,
       subject: "you're in (and one quick question)",
-      preheader: 'What lands in your inbox, and when.',
+      preheader: "What lands in your inbox, and when.",
       body: `
 Hey {{name}},
 
-Welcome to The Thursday Money Note. I'm really glad you're here.
+Welcome to Money Mondays. I'm really glad you're here.
 
 Quick hello first. I'm Joel. I've got an MSc in Behavioural Economics and I'm a Qualified Financial Planner. But honestly, I didn't get into this because I was good with money. I got into it because I wasn't. More on that later this week.
 
 Now, here's what lands in your inbox:
 
-- **Every Tuesday:** a short letter from me on why your brain does what it does with money, and what actually helps.
-- **Every Thursday:** The Thursday Money Note. One real story, one money lesson, one small thing to try.
+- **Every Monday:** Money Mondays. The big money changes happening around the world, what they mean for you, and what you can actually do about them.
+- **Every Thursday:** a short letter from me on why your brain does what it does with money, and what actually helps.
 
-No spreadsheets. No "just stop buying coffee". I'm not going to tell you to budget harder, because you've probably tried that already, right?
+A lot of what I write is for people who earn well, but never the same amount twice. Maybe you act, play poker, work on contracts or live on commission. One month is huge, the next one goes quiet. If that's you, this first week is about that.
 
 Two small asks.
 
@@ -39,66 +37,66 @@ Two small asks.
 
 **Move this email to your Primary tab**, or star it, so the next ones don't get lost in Promotions.
 
-Tomorrow I'll send you a free tool that shows what's actually yours to keep. It takes about three minutes.
+Tomorrow I'll give you one number to find. It's the first one I'd look at.
 
 Joel
 MSc Behavioural Economics | Qualified Financial Planner
-
-P.S. If you already know you want help with this, you can **[find out your number here](${SESSION})**: a 75-minute Cash Flow Session, live on screen.
 `,
     },
     {
       id: '02-quick-win',
       afterHours: 20,
-      subject: "3 minutes, and you'll see it",
-      preheader: 'Where your money actually goes each month.',
+      subject: "how bad was your worst month?",
+      preheader: "Two numbers to put side by side today.",
       body: `
 Hey {{name}},
 
-Like I said yesterday, here's the tool.
+Like I said yesterday, I've got a number for you to find.
 
-It's called the [Money Reset Tool](${RESET}). You put in roughly what comes into your business each month, what your work costs to run, and what you want to set aside for tax. Then it splits your money into pots: tax, work bills, a slow-month buffer, and what's actually yours to keep, as a steady weekly wage.
+When your money goes up and down, which month do you plan around? A lot of us plan like every month is going to be a good month. Then a quiet one turns up and it feels like an emergency.
 
-It takes about three minutes. Your numbers never leave the page, and I can't see them.
+So let's start with the worst one.
 
-Now, why does this matter?
+1. **Open your banking app and look back over the last 12 months.** Find the month when the least came in. Write it down.
+2. **Now write down what your life costs in a month.** Rent or mortgage, food, bills, everything you need to live.
+3. **Put the two numbers side by side.**
 
-Because most of us run everything through one account. Client payments, tax, rent, food, subscriptions, all of it. A big payment lands, the balance looks huge, and it feels like you're doing great. But a lot of that money was never yours.
+Let's say your life costs £5,000 a month, and your worst month brought in £2,000. That's a £3,000 gap. So one of your big months has to pay for that, before you spend any of it.
 
-It's like sharing a fridge with housemates when nothing's labelled. You just eat whatever's at the front, right? The tool puts the labels on.
+And please check the app, don't guess. What you think you spend and what you spend are completely different numbers. I've seen this with every single client I've worked with. And it's normal.
 
-[Try the Money Reset Tool here](${RESET})
+If your worst month covers your life, brilliant, you've got room. If it doesn't, now you know what your big months are for.
 
-Then hit reply and tell me: **what surprised you?** I'd love to know which number it was for you.
+Hit reply and tell me: **what surprised you?** You don't need to send me the numbers.
 
-Tomorrow I'll show you why earning more doesn't fix this on its own.
+Tomorrow, I'll show you why earning more doesn't fix this on its own.
 
 Joel
-
-P.S. One of my clients, Jessica, found exactly where her money was leaking when we worked together, and started closing the gaps. That's where it starts.
 `,
     },
     {
       id: '03-more-money',
       afterHours: 44,
-      subject: "more money won't fix it",
-      preheader: 'Earning more makes this bigger, not smaller.',
+      subject: "why the £20,000 month still disappears",
+      preheader: "And why a quiet month hurts so much after it.",
       body: `
 Hey {{name}},
 
 This one might sting a little.
 
-A lot of people think the answer is more money. "When I'm earning more, I'll sort it out." I get it. I thought that too.
+You earn £10,000 a month, and your expenses are £10,000 a month. You earn £20,000, and all of a sudden your lifestyle is £20,000 a month too.
 
-But more money doesn't fix a leak. It makes it bigger.
+So that's why you can earn a fortune and still feel suffocated.
 
-Think about a bucket with a hole in the bottom. Pouring water in faster doesn't fill it. It just means more water goes out the hole.
+In behavioural economics, this is called hedonic adaptation. Basically, you don't get used to more money. You get used to the new normal, and then you need more.
 
-Here's what that looks like in real life. A £6,000 payment lands in the same account as everything else. Your brain reads it as £6,000 you've got. But some of it is tax. Some of it is software and room hire. What's actually yours to spend could be a lot less than it looks.
+Now, why does this matter so much when your income goes up and down?
 
-In behavioural economics this is called mental accounting. Richard Thaler did a lot of the work on it. Basically, our brains sort money into little boxes in our heads. If the box isn't there, the money all looks the same, and it all gets spent the same way.
+Well, because your lifestyle goes up with the big month, and then the money comes back down. The flat, the car and the restaurants don't. Once you're used to living on £10,000, going back to £5,000 is very difficult.
 
-So the fix isn't earning more, and it isn't trying harder. It's giving your money walls, so it splits itself before you have to decide anything. That's what the tool from yesterday shows you, and it's what I help people set up properly.
+So decide where the big one goes before it arrives. A fixed share for later, and a fixed share for now. And if some of it is for tax, that part isn't yours. I'll say it again. It is not yours.
+
+You still get to enjoy it. You've just made the decision while you're calm, and not on the day it lands.
 
 Does that make sense?
 
@@ -106,14 +104,14 @@ Hit reply and tell me: **when a big payment lands, what's the first thing you do
 
 Joel
 
-P.S. Tomorrow, the story of how I learned all this the hard way. It involves £150,000 and about three months.
+P.S. Tomorrow, the story of how I learned all this the hard way. It involves £150,000 and two messages on my phone.
 `,
     },
     {
       id: '04-my-story',
       afterHours: 68,
-      subject: 'two messages',
-      preheader: 'The morning I found out.',
+      subject: "£150,000 gone. Then the second message.",
+      preheader: "The morning I found out.",
       body: `
 Hey {{name}},
 
@@ -137,9 +135,9 @@ I didn't just get punched in the face once. I got punched in the face twice. I w
 
 That day I said to myself, I will do whatever it takes to make sure this never happens again. So I went and got my master's in behavioural economics, and then I became a financial planner. I wanted to understand what had actually happened to me.
 
-Because one fifty k in three months is life-changing money. And I didn't realise it then. Looking back, I realise all the psychological biases that stopped me from pushing the sell button.
+And what I learned is that when things are going good, we just think it's going to go on forever. That's when you start being cautious.
 
-That's the stuff I help people with now, the stuff underneath the numbers.
+So if you've had a huge run and then watched it go, I get it. I've done it with £150,000.
 
 More of my story soon.
 
@@ -151,8 +149,8 @@ P.S. I'm so grateful for that morning now, because it changed my life. But wow, 
     {
       id: '05-meet-josh',
       afterHours: 92,
-      subject: 'Meet Josh',
-      preheader: 'In his own words.',
+      subject: "who's in charge, you or your money?",
+      preheader: "Josh said it better than I can.",
       body: `
 Hey {{name}},
 
@@ -164,13 +162,15 @@ Josh is a head chef on a yacht, and he worked with me one to one. Here's how he 
 
 I love that line, because that's like the whole thing, right?
 
-For a lot of us, money sits up on a pedestal. It's scary, or it's sacred, or it's something other people are good at. So we avoid it, or we chase it, and either way it's the one running the show.
+Now think about your last few months. A big payment lands and you feel amazing. Then it goes quiet, and you start checking your account, or you stop looking at it at all. It's the same you. The money is just deciding how you feel that week.
 
 Taking it off the pedestal doesn't mean caring less about money. You just get to be the one in charge of it.
 
 [Watch Josh say it himself here](https://wayofwealthcoaching.com/testimonials/josh-pedestal.mp4).
 
-If you want to work on this with me, start with a Cash Flow Session: 75 minutes, live on screen, and you leave knowing your number. **[Find out your number here](${SESSION})**. 5 places a week.
+And if you want to look at your own numbers with me, that's what my Cash Flow Session is for. It's 75 minutes, live on screen. We put your real numbers in, and you leave knowing how much you actually need to earn. It's free.
+
+**[Book your free Cash Flow Session here](https://wayofwealthcoaching.com/your-number/)**
 
 Joel
 `,
@@ -178,30 +178,32 @@ Joel
     {
       id: '06-recap-offer',
       afterHours: 140,
-      subject: "what you've done this week",
-      preheader: 'And what most people do next.',
+      subject: "what if every month paid you the same?",
+      preheader: "Even when your income doesn't.",
       body: `
 Hey {{name}},
 
-Quick look back. In under a week, you've:
+Quick look back at this week. You've:
 
-- seen what's actually yours to keep, if you tried the [Money Reset Tool](${RESET})
-- learned why earning more doesn't fix a leak on its own
-- heard how I lost £150k, and what it taught me
+- found your worst month, if you did the exercise
+- seen why a £20,000 month can still disappear
+- heard how I lost £150,000, and what it taught me
 - met Josh, who took money off the pedestal
 
-Now, most people stop here. They read the emails, they nod, they think "yeah, that's me", and then nothing changes. Not because they're lazy. Because knowing isn't the same as doing. I know that one personally.
+Now, you could stop here. You read the emails, you nod, you think "yeah, that's me", and then nothing changes. Knowing isn't the same as doing. I know that one personally.
 
-So here's what working together actually looks like. It's called the Money Story Method. Twelve weeks, one to one, just you and me.
+So here's what it looks like to do it with me. It's called the Money Story Method. Twelve weeks, one to one, just you and me.
 
-- **Weeks 1 to 3:** we find your money script, the one running the show. You put 90 days of statements through a leak sheet, and we compare what you think you spend with what you really spend. By week 3 the money moves: we set up your pots and the standing orders that fill them.
-- **Weeks 4 and 5:** we go deep on where your money story comes from and what money means to you. You get your Money Story Profile, then your Behavioural Pattern Report, which is your patterns with proof from your own spending.
-- **Weeks 6 to 8:** we pick the belief holding you back the most and rewrite it. Then we set up guardrails for the moments you usually slip.
-- **Weeks 9 to 12:** goal planning, mapping out your cash flow with the new system in place, where you go from here, and graduation.
+- **First, we get your real numbers.** What comes in, what goes out, and what a normal month costs you.
+- **Then we build your system.** Every payment that lands gets split: tax, a buffer for the quiet months, and a wage for you. The aim is that you pay yourself the same every month, whether it was a huge one or a slow one.
+- **Then we look at why it hasn't stuck before.** Where your money story comes from, and what you do when a big month hits.
+- **Then we map out what's next.** We put your numbers on screen and look at two futures side by side.
 
-It's not a course or a PDF. It's the work on why it hasn't stuck before, plus the system, set up with you.
+Lynton, a personal trainer I worked with, put it like this: *"I have a plan, I have a system, and that's been working."*
 
-If you'd like to start, book a Cash Flow Session. 75 minutes, live on screen, and you leave knowing how much you actually need to earn. **[Find out your number here](${SESSION})**. 5 places a week.
+It starts with a free Cash Flow Session. 75 minutes, live on screen, with your real numbers. If we're a fit, I'll tell you about the twelve weeks at the end. If not, you still leave with your report.
+
+**[Book your free Cash Flow Session here](https://wayofwealthcoaching.com/your-number/)**
 
 Joel
 `,
@@ -209,24 +211,28 @@ Joel
     {
       id: '07-not-ready',
       afterHours: 188,
-      subject: '"what if I\'m not ready?"',
-      preheader: 'The thing I hear a lot.',
+      subject: "\"I'll sort it after the next big one\"",
+      preheader: "Saving starts next month. Every single month.",
       body: `
 Hey {{name}},
 
-Something I hear a lot is, "My income's too up and down for a system."
+Have you ever said this to yourself?
 
-I get it. When one month is great and the next is quiet, a system feels like it'll just break.
+"I just need to have one more good month, and then I'll be okay."
 
-But honestly, it feels up and down because of how you take money out. When there's no buffer, every quiet month feels like an emergency. Get a buffer in place and a big month pays for a small one.
+I get it. I thought more money would solve my problems too, because money meant security and safety.
 
-I learned something like this in the gym, of all places. On the days I didn't want to go, the best thing to do was just open the front door. As soon as I took that first step outside, my whole attitude changed. It taught me that the hardest step is leaving the door.
+But then the good month comes, and it gets spent. So we wait for the next one. And saving starts next month, every single month.
 
-So you don't need to wait for a calm month to start.
+I learned something about this in the gym, of all places. On the days I didn't want to go, the best thing to do was just open the front door. As soon as I took that first step outside, my whole attitude changed. It taught me that the hardest step is leaving the door.
 
-If you want to do this properly, with me, **[find out your number here](${SESSION})**. 75 minutes, live on screen. 5 places a week.
+So you don't need to wait for the next big one. A quiet month is a good time to start, because you can see what your life really costs.
 
-And if now's not the time, that's completely fine. From here you'll get a short letter from me every Tuesday, and The Thursday Money Note every Thursday. I'm really glad you're here.
+If you want to take that first step with me, book a free Cash Flow Session. It's 75 minutes, live on screen, and rough numbers are fine.
+
+**[Book your free Cash Flow Session here](https://wayofwealthcoaching.com/your-number/)**
+
+And if now's not the time, that's completely fine. From here you'll get Money Mondays every Monday, and a short letter from me every Thursday. I'm really glad you're here.
 
 Joel
 

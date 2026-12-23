@@ -240,7 +240,7 @@ So you don't need to wait for a calm month to start.
 
 If you want to do this properly, with me, **[find out your number here](${SESSION})**. 75 minutes, live on screen. 5 places a week.
 
-And if now's not the time, that's completely fine. From here you'll get a short letter from me every Tuesday, and The Thursday Money Note every Thursday. I'm really glad you're here.
+And if now's not the time, that's completely fine. From here you'll get Money Mondays every Monday, and a short letter from me every Thursday. I'm really glad you're here.
 
 Joel
 
