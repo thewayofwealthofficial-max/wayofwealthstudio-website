@@ -326,7 +326,15 @@
       "id": "b9fa457df4128196",
       "urn": "urn:li:share:7538991626300588032",
       "angle": 6,
-      "postedAt": "2026-12-16T15:41:11.854Z"
+      "postedAt": "2026-12-16T15:41:11.854Z",
+      "scored": {
+        "at": "2026-12-24T12:40:05.750Z",
+        "reactions": 0,
+        "comments": 0,
+        "followers": 2890,
+        "per1k": 0
+      },
+      "topic": "money mindset and beliefs"
     },
     {
       "id": "07fa31a63d520e1b",
