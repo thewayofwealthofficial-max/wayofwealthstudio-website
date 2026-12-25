@@ -641,6 +641,25 @@
       "paragraphs": 2
     },
     "told150": false,
+    "outcome": "unchanged"
+  },
+  {
+    "date": "2026-12-25",
+    "sentAt": "2026-12-25T10:48:05.818Z",
+    "id": "9126f6895f78db7b",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "0c8c940d2748e8cc",
+    "outlier": "https://www.linkedin.com/posts/brianferoldi_good-investing-is-99-patience-and-1-action-activity-6980557051538108418-wsea",
+    "photo": "joel-16-headshot.jpg",
+    "shape": {
+      "source": "watchlist",
+      "hook": "hot take",
+      "structure": "other",
+      "words": 9,
+      "paragraphs": 1
+    },
+    "told150": false,
     "outcome": "pending"
   }
 ]
