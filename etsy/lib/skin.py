@@ -158,7 +158,7 @@ class Book:
         return cell
 
     def dv(self, ws, rng, items=None, ref=None):
-        f1 = ref if ref else '"' + ','.join(items) + '"'
+        f1 = ref.lstrip('=') if ref else '"' + ','.join(items) + '"'  # no leading '=': Google Sheets drops it otherwise
         d = DataValidation(type='list', formula1=f1, allow_blank=True)
         ws.add_data_validation(d); d.add(rng)
 

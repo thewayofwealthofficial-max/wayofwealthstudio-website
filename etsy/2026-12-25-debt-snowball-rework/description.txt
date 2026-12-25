@@ -1,0 +1,27 @@
+See the month you will be debt-free, the snowball way and the avalanche way, side by side. A debt payoff calculator for Excel and Google Sheets, any currency.
+
+List up to 20 debts and one extra amount you can pay each month. The spreadsheet builds a month-by-month plan for the snowball method, the avalanche method and your own order: each debt's payoff month, your debt-free date, total interest, and the interest and months you save compared with paying only the minimums.
+
+See more of our Budget & Savings tools here: https://www.etsy.com/shop/WayofWealthStudio?section_id=57048064
+See the rest of our shop here: https://www.etsy.com/shop/WayofWealthStudio
+Paid every two weeks? Try our Biweekly Budget Spreadsheet: https://www.etsy.com/listing/4445235162
+Paying debt off together? Start with our Couples Money Conversation Starter: https://www.etsy.com/listing/4478858153
+
+WHAT'S INSIDE (11 TABS)
+- Dashboard: debt-free date, 8 cards, 5 charts
+- Start Here, Settings with a 5-question method check, Debts
+- Snowball, Avalanche and Custom plans, month by month
+- Compare, Payment Log, Payoff Tracker with paid-off stamps
+- Monthly money check-in with guided reflection questions
+
+FIXED FROM BUYER REVIEWS
+- Only tracks, no end date? You get a full plan with a debt-free date for each method.
+- Can't compare methods? Snowball and avalanche sit side by side, with interest and months saved.
+- Not enough rows? Room for 20 debts.
+- Formulas broke in Google Sheets? Locked formulas, checked with 0 errors, no macros.
+- Hard to set up? Start Here in 5 steps, a filled EXAMPLE file and a short demo video.
+
+DETAILS
+Digital download: 2 .xlsx files (EXAMPLE and BLANK) and a README PDF. Works in Excel 2016 or newer (no Microsoft 365 needed) and free Google Sheets. General information, not financial advice.
+
+Photos use AI-made studio scenes; the product shown on the screens is the real file you download.
