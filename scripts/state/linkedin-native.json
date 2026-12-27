@@ -660,6 +660,25 @@
       "paragraphs": 1
     },
     "told150": false,
+    "outcome": "unchanged"
+  },
+  {
+    "date": "2026-12-27",
+    "sentAt": "2026-12-27T10:30:34.738Z",
+    "id": "54eade9fa9315988",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "5df46910a2bb942d",
+    "outlier": "https://www.linkedin.com/posts/maxpashman_pashmoney-activity-6983425774896758784-O8fI",
+    "photo": "joel-16-headshot.jpg",
+    "shape": {
+      "source": "watchlist",
+      "hook": "myth",
+      "structure": "call-out",
+      "words": 79,
+      "paragraphs": 7
+    },
+    "told150": false,
     "outcome": "pending"
   }
 ]
