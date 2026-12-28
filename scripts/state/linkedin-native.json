@@ -680,5 +680,24 @@
     },
     "told150": false,
     "outcome": "pending"
+  },
+  {
+    "date": "2026-12-28",
+    "sentAt": "2026-12-28T11:52:25.634Z",
+    "id": "bd352307473eac2a",
+    "angle": 17,
+    "topic": "Looking rich vs becoming rich",
+    "passage": "4b1dcd9c4e6cd60e",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_personal-finance-is-one-of-the-rare-areas-activity-7103768538149974016-4WJi",
+    "photo": "joel-16-headshot.jpg",
+    "shape": {
+      "source": "watchlist",
+      "hook": "hot take",
+      "structure": "story with lesson",
+      "words": 138,
+      "paragraphs": 7
+    },
+    "told150": false,
+    "outcome": "pending"
   }
 ]
