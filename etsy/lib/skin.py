@@ -158,7 +158,8 @@ class Book:
         return cell
 
     def dv(self, ws, rng, items=None, ref=None):
-        f1 = ref if ref else '"' + ','.join(items) + '"'
+        # list refs must not start with '=' in the file (Google Sheets drops the dropdown), 25 Dec 2026 fix
+        f1 = ref.lstrip('=') if ref else '"' + ','.join(items) + '"'
         d = DataValidation(type='list', formula1=f1, allow_blank=True)
         ws.add_data_validation(d); d.add(rng)
 
