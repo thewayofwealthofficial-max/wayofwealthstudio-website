@@ -679,7 +679,7 @@
       "paragraphs": 7
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-28",
@@ -696,6 +696,25 @@
       "structure": "story with lesson",
       "words": 138,
       "paragraphs": 7
+    },
+    "told150": false,
+    "outcome": "pending"
+  },
+  {
+    "date": "2026-12-30",
+    "sentAt": "2026-12-30T10:56:44.022Z",
+    "id": "2f7fe17ff292b978",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "1044f1b54f49f778",
+    "outlier": "https://www.linkedin.com/posts/ramitsethi_youre-losing-money-every-day-you-arent-activity-7067348557409701888-2hEH",
+    "photo": "joel-16-headshot.jpg",
+    "shape": {
+      "source": "watchlist",
+      "hook": "hot take",
+      "structure": "explainer",
+      "words": 140,
+      "paragraphs": 10
     },
     "told150": false,
     "outcome": "pending"
