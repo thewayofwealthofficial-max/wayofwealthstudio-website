@@ -698,7 +698,7 @@
       "paragraphs": 7
     },
     "told150": false,
-    "outcome": "pending"
+    "outcome": "rejected"
   },
   {
     "date": "2026-12-30",
@@ -715,6 +715,25 @@
       "structure": "explainer",
       "words": 140,
       "paragraphs": 10
+    },
+    "told150": false,
+    "outcome": "rejected"
+  },
+  {
+    "date": "2027-01-01",
+    "sentAt": "2027-01-01T11:26:24.021Z",
+    "id": "ba305eb2f588d0f6",
+    "angle": 6,
+    "topic": "Mindset and behaviour",
+    "passage": "790d41e0f18ff5c5",
+    "outlier": "https://www.linkedin.com/posts/vicky-reynal-4070ba133_help-my-partner-and-i-keep-arguing-about-activity-6924650431222566912-wOsQ",
+    "photo": "joel-16-headshot.jpg",
+    "shape": {
+      "source": "watchlist",
+      "hook": "other",
+      "structure": "other",
+      "words": 80,
+      "paragraphs": 1
     },
     "told150": false,
     "outcome": "pending"
