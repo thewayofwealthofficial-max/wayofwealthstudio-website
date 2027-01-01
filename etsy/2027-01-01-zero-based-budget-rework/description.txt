@@ -1,0 +1,21 @@
+Give every paycheck a job. This zero-based budget spreadsheet plans your money one paycheck at a time, in Excel or Google Sheets, until LEFT TO ASSIGN shows 0.
+
+Pick how often you are paid (weekly, every 2 weeks, twice a month or monthly) and type one payday: every paycheck of the year appears, up to 5 a month. Give each one its jobs: bills, everyday spending, sinking funds, savings and debt. The card turns green at 0.
+
+Common complaints, fixed:
+- "Google Sheets only": works in Excel 2016+ and free Google Sheets.
+- "Hard to set up": a Start Here tab and README with 5 easy steps.
+- "Formulas broke when I added a category": spare category rows already wired in; formulas locked in Excel, Google Sheets tips in the README.
+- "Only monthly, I'm paid biweekly": a pay-frequency switch and a plan for every paycheck.
+- "Bills not tied to paychecks": the Bill Calendar shows which paycheck pays each bill.
+
+9 tabs: Dashboard (9 cards, 4 charts), Start Here, Settings, Paycheck Plan (12 months), Transactions (each spend is matched to its paycheck for you), Bill Calendar, Sinking Funds (up to 10), Year View, and a monthly money check-in with guided reflection questions.
+
+See more of our Budget & Savings spreadsheets here: https://www.etsy.com/shop/WayofWealthStudio?section_id=57048064
+See the rest of our shop here: https://www.etsy.com/shop/WayofWealthStudio
+Paying off debt too? Debt Snowball vs Avalanche Calculator: https://www.etsy.com/listing/4491314194
+Irregular income? Self Employed Income Spreadsheet: https://www.etsy.com/listing/4467642534
+
+You get: EXAMPLE and BLANK .xlsx files plus a README PDF. Any currency. Instant download, no Microsoft 365 needed.
+
+Photos use AI-made studio scenes; the product shown on the screens is the real file you download.
